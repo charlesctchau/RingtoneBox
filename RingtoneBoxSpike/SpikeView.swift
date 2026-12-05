@@ -359,7 +359,7 @@ struct SpikeView: View {
         var tracks: [LibraryTrack] = []
         for item in items {
             // Protected check must come first: Apple Music items are also cloud items
-            if item.hasProtectedContent {
+            if item.hasProtectedAsset {
                 protected += 1
             } else if let url = item.assetURL {
                 usable += 1
