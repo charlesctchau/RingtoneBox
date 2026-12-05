@@ -1,0 +1,30 @@
+name: RingtoneBoxSpike
+options:
+  bundleIdPrefix: com.ctchau
+targets:
+  RingtoneBoxSpike:
+    type: application
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: RingtoneBoxSpike
+        excludes:
+          - "**/*.plist"
+      - RingtoneBoxSpike/Assets.xcassets
+    info:
+      path: RingtoneBoxSpike/Info.plist
+    info:
+      path: RingtoneBoxSpike/Info.plist
+      properties:
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        UILaunchScreen: {}
+    settings:
+      base:
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        PRODUCT_BUNDLE_IDENTIFIER: com.ctchau.RingtoneBoxSpike
+        SWIFT_VERSION: "6.0"
+        CODE_SIGN_STYLE: Automatic
