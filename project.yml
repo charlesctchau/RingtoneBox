@@ -19,6 +19,9 @@ targets:
           - UIInterfaceOrientationLandscapeLeft
           - UIInterfaceOrientationLandscapeRight
         UILaunchScreen: {}
+        ITSAppUsesNonExemptEncryption: false
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         NSAppleMusicUsageDescription: B2ND RingtoneBox 需要存取您的本機音樂庫，以篩選可用於製作鈴聲的無保護歌曲，所有音訊皆在裝置本機處理。
         LSApplicationQueriesSchemes:
           - garageband
@@ -39,3 +42,7 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: com.ctchau.RingtoneBoxSpike
         SWIFT_VERSION: "6.0"
         CODE_SIGN_STYLE: Automatic
+        DEVELOPMENT_TEAM: ${DEVELOPMENT_TEAM}
+        MARKETING_VERSION: "0.1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        TARGETED_DEVICE_FAMILY: "1,2"
