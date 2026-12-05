@@ -10,9 +10,6 @@ targets:
       - path: RingtoneBoxSpike
         excludes:
           - "**/*.plist"
-      - RingtoneBoxSpike/Assets.xcassets
-    info:
-      path: RingtoneBoxSpike/Info.plist
     info:
       path: RingtoneBoxSpike/Info.plist
       properties:
@@ -22,6 +19,20 @@ targets:
           - UIInterfaceOrientationLandscapeLeft
           - UIInterfaceOrientationLandscapeRight
         UILaunchScreen: {}
+        NSAppleMusicUsageDescription: B2ND RingtoneBox 需要存取您的本機音樂庫，以篩選可用於製作鈴聲的無保護歌曲，所有音訊皆在裝置本機處理。
+        LSApplicationQueriesSchemes:
+          - garageband
+        LSSupportsOpeningDocumentsInPlace: false
+        CFBundleDocumentTypes:
+          - CFBundleTypeName: Audio File
+            LSHandlerRank: Alternate
+            LSItemContentTypes:
+              - public.audio
+              - public.mp3
+              - public.mpeg-4-audio
+              - com.apple.m4a-audio
+              - public.aiff-audio
+              - com.microsoft.waveform-audio
     settings:
       base:
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
