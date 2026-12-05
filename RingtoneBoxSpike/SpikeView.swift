@@ -136,6 +136,7 @@ struct SpikeView: View {
             }
             .navigationTitle("B2ND Milestone 0 Spike")
             .onAppear {
+                log("Device: iOS \(UIDevice.current.systemVersion), \(UIDevice.current.model)")
                 if let url = URL(string: "garageband://") {
                     isGarageBandInstalled = UIApplication.shared.canOpenURL(url)
                 }
@@ -156,7 +157,7 @@ struct SpikeView: View {
             .fileExporter(
                 isPresented: $showFileExporter,
                 document: AudioFileDocument(url: exportM4RToFiles ? exportedM4R : exportedM4A),
-                contentType: exportM4RToFiles ? AudioFileDocument.m4rType : .mpeg4Audio,
+                contentType: exportM4RToFiles ? AudioFileDocument.m4rType : AudioFileDocument.m4aType,
                 defaultFilename: sanitizedName
             ) { result in
                 switch result {
@@ -202,7 +203,7 @@ struct SpikeView: View {
 
     private func synthesizeSource() async {
         do {
-            let url = FileManager.default.temporaryDirectory.appendingPathComponent("raw_tone_60s.m4a")
+            let url = FileManager.default.temporaryDirectory.appendingPathComponent("raw_tone_60s.caf")
             try? FileManager.default.removeItem(at: url)
             try await ToneSynth.writeSine(to: url, seconds: 60.0)
             log("Synthesized 60s source.")
@@ -320,7 +321,11 @@ struct SpikeView: View {
 
     private func logError(_ stage: String, _ error: Error) {
         let ns = error as NSError
-        log("\(stage) error [\(ns.domain):\(ns.code)]: \(ns.localizedDescription)")
+        var msg = "\(stage) error [\(ns.domain):\(ns.code)]: \(ns.localizedDescription)"
+        if let under = ns.userInfo[NSUnderlyingErrorKey] as? NSError {
+            msg += " | underlying [\(under.domain):\(under.code)]"
+        }
+        log(msg)
     }
 
     // MARK: - Share Sheet
@@ -379,78 +384,51 @@ struct SpikeView: View {
 // MARK: - Sine synthesizer
 
 enum ToneSynth {
+    // Writes 16-bit PCM to a .caf file; the export pipeline handles AAC encoding.
     static func writeSine(to url: URL, seconds: Double) async throws {
-        let writer = try AVAssetWriter(outputURL: url, fileType: .m4a)
-        let settings: [String: Any] = [
-            AVFormatIDKey: kAudioFormatMPEG4AAC,
-            AVSampleRateKey: 44100,
-            AVNumberOfChannelsKey: 1,
-            AVEncoderBitRateKey: 128000
-        ]
-        let input = AVAssetWriterInput(mediaType: .audio, outputSettings: settings)
-        input.expectsMediaDataInRealTime = false
-        writer.add(input)
-        writer.startWriting()
-        writer.startSession(atSourceTime: .zero)
-
         let sampleRate = 44100.0
-        let totalSamples = Int(sampleRate * seconds)
-        let chunk = 4096
+        guard let format = AVAudioFormat(commonFormat: .pcmFormatFloat32, sampleRate: sampleRate,
+                                         channels: 1, interleaved: false) else {
+            throw CocoaError(.featureUnsupported)
+        }
+        let settings: [String: Any] = [
+            AVFormatIDKey: kAudioFormatLinearPCM,
+            AVSampleRateKey: sampleRate,
+            AVNumberOfChannelsKey: 1,
+            AVLinearPCMBitDepthKey: 16,
+            AVLinearPCMIsFloatKey: false,
+            AVLinearPCMIsBigEndianKey: false
+        ]
+        let file = try AVAudioFile(forWriting: url, settings: settings,
+                                   commonFormat: .pcmFormatFloat32, interleaved: false)
+        let totalFrames = Int(sampleRate * seconds)
+        let chunk = 8192
         var current = 0
-
-        var asbd = AudioStreamBasicDescription(
-            mSampleRate: sampleRate, mFormatID: kAudioFormatLinearPCM,
-            mFormatFlags: kAudioFormatFlagIsSignedInteger | kAudioFormatFlagIsPacked,
-            mBytesPerPacket: 2, mFramesPerPacket: 1, mBytesPerFrame: 2,
-            mChannelsPerFrame: 1, mBitsPerChannel: 16, mReserved: 0)
-        var formatDesc: CMAudioFormatDescription?
-        CMAudioFormatDescriptionCreate(allocator: nil, asbd: &asbd, layoutSize: 0, layout: nil,
-                                       magicCookieSize: 0, magicCookie: nil, extensions: nil,
-                                       formatDescriptionOut: &formatDesc)
-        guard let formatDesc else { throw CocoaError(.featureUnsupported) }
-
-        while current < totalSamples {
-            guard input.isReadyForMoreMediaData else {
-                try await Task.sleep(nanoseconds: 5_000_000)
-                continue
+        while current < totalFrames {
+            let count = min(chunk, totalFrames - current)
+            guard let buffer = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: AVAudioFrameCount(count)),
+                  let data = buffer.floatChannelData?[0] else {
+                throw CocoaError(.featureUnsupported)
             }
-            let count = min(chunk, totalSamples - current)
-            let bytes = count * 2
-            var block: CMBlockBuffer?
-            CMBlockBufferCreateWithMemoryBlock(allocator: nil, memoryBlock: nil, blockLength: bytes,
-                                               blockAllocator: nil, customBlockSource: nil, offsetToData: 0,
-                                               dataLength: bytes, flags: 0, blockBufferOut: &block)
-            guard let block else { throw CocoaError(.featureUnsupported) }
-            var ptr: UnsafeMutablePointer<Int8>?
-            CMBlockBufferGetDataPointer(block, atOffset: 0, lengthAtOffsetOut: nil, totalLengthOut: nil, dataPointerOut: &ptr)
-            if let ptr {
-                let samples = UnsafeMutableRawPointer(ptr).bindMemory(to: Int16.self, capacity: count)
-                for i in 0..<count {
-                    // Alternate 440/660 Hz every second so trim position is audible
-                    let t = Double(current + i) / sampleRate
-                    let freq = Int(t) % 2 == 0 ? 440.0 : 660.0
-                    samples[i] = Int16(sin(2.0 * .pi * freq * t) * 16000.0)
-                }
+            buffer.frameLength = AVAudioFrameCount(count)
+            for i in 0..<count {
+                // Alternate 440/660 Hz every second so trim position is audible
+                let t = Double(current + i) / sampleRate
+                let freq = Int(t) % 2 == 0 ? 440.0 : 660.0
+                data[i] = Float(sin(2.0 * .pi * freq * t) * 0.5)
             }
-            var sb: CMSampleBuffer?
-            CMAudioSampleBufferCreateReadyWithPacketDescriptions(
-                allocator: nil, dataBuffer: block, formatDescription: formatDesc, sampleCount: count,
-                presentationTimeStamp: CMTime(value: CMTimeValue(current), timescale: 44100),
-                packetDescriptions: nil, sampleBufferOut: &sb)
-            if let sb { input.append(sb) }
+            try file.write(from: buffer)
             current += count
         }
-        input.markAsFinished()
-        await writer.finishWriting()
-        if let err = writer.error { throw err }
     }
 }
 
 // MARK: - FileDocument for Path B
 
 struct AudioFileDocument: FileDocument {
+    static let m4aType = UTType("com.apple.m4a-audio") ?? .mpeg4Audio
     static let m4rType = UTType(filenameExtension: "m4r") ?? .mpeg4Audio
-    static var readableContentTypes: [UTType] { [.mpeg4Audio, m4rType] }
+    static var readableContentTypes: [UTType] { [m4aType, m4rType] }
     var url: URL?
     init(url: URL?) { self.url = url }
     init(configuration: ReadConfiguration) throws {}
