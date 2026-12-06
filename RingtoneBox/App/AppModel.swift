@@ -20,6 +20,8 @@ final class AppModel {
     // Install / Check-In state
     var alertWarningAcknowledged = false
     var showCheckIn = false
+    /// Bumped each time the user confirms a working install; drives the review prompt.
+    var successToken = 0
     private(set) var lastActivityType: String?
     private var awaitingCheckIn = false
     private var shareInFlight = false

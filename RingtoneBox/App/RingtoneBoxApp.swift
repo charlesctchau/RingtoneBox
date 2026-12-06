@@ -57,6 +57,7 @@ struct RootView: View {
             }
         }
         .tint(Palette.orange)
+        .trackSuccess(model.successToken, blocked: model.showCheckIn)
         .foregroundStyle(Palette.ink)
         .alert(L("error.title"), isPresented: Binding(get: { model.errorMessage != nil },
                                                       set: { if !$0 { model.errorMessage = nil } })) {

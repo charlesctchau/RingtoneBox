@@ -71,6 +71,7 @@ struct CheckInView: View {
         Text(L("checkin.question")).font(.headline).frame(maxWidth: .infinity, alignment: .leading)
         Button(L("checkin.success")) {
             ToneNameRegistry.register(tone.name)
+            model.successToken += 1
             step = .success
         }
         .buttonStyle(.b2ndPrimary)
@@ -88,7 +89,7 @@ struct CheckInView: View {
     @ViewBuilder private func success(_ tone: ExportedTone) -> some View {
         card {
             HStack(spacing: 12) {
-                PixelMascot(height: 80, decorated: false)
+                PixelMascotView(height: 80)
                 Label(L("checkin.success.done", tone.name), systemImage: "checkmark.circle.fill")
                     .font(.headline).foregroundStyle(Palette.shieldGreen)
             }

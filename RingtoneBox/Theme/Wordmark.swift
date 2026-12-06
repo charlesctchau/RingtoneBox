@@ -22,12 +22,12 @@ struct Wordmark: View {
 struct OfflineBadge: View {
     var body: some View {
         Label {
-            Text(L("badge.offline")).font(.subheadline.weight(.bold))
+            Text(L("badge.offline")).font(.caption.weight(.bold))
         } icon: {
             Image(systemName: "checkmark.shield.fill").foregroundStyle(Palette.shieldGreen)
         }
         .foregroundStyle(Palette.ink)
-        .padding(.horizontal, 12).padding(.vertical, 8)
+        .padding(.horizontal, 10).padding(.vertical, 6)
         .background(Palette.mint, in: Capsule())
         .fixedSize()
     }

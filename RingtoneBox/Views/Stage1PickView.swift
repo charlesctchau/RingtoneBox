@@ -108,7 +108,7 @@ struct Stage1PickView: View {
     /// Empty-state card with the small mascot.
     private func messageCard<Content: View>(@ViewBuilder _ content: () -> Content) -> some View {
         VStack(spacing: 14) {
-            PixelMascot(height: 80, decorated: false)
+            PixelMascotView(height: 80)
             content()
         }
         .multilineTextAlignment(.center)

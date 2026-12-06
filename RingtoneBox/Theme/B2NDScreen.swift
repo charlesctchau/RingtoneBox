@@ -4,6 +4,7 @@ import SwiftUI
 struct B2NDScreen<Content: View>: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dynamicTypeSize) private var typeSize
+    @State private var showAbout = false
     let stage: Int
     /// Stage the back button returns to; nil on the first stage.
     var backTo: Int?
@@ -22,6 +23,7 @@ struct B2NDScreen<Content: View>: View {
         }
         .toolbar(.hidden, for: .navigationBar)
         .onAppear { model.reachedStage = max(model.reachedStage, stage) }
+        .sheet(isPresented: $showAbout) { SupportView() }
     }
 
     private func backButton(to target: Int) -> some View {
@@ -39,7 +41,7 @@ struct B2NDScreen<Content: View>: View {
         if typeSize >= .accessibility1 {
             VStack(alignment: .leading, spacing: 8) {
                 titleBlock
-                OfflineBadge()
+                HStack { OfflineBadge(); aboutButton }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
         } else {
@@ -47,9 +49,20 @@ struct B2NDScreen<Content: View>: View {
                 titleBlock
                 Spacer(minLength: 0)
                 OfflineBadge()
+                aboutButton
             }
             .padding(.top, 8)
         }
+    }
+
+    private var aboutButton: some View {
+        Button { showAbout = true } label: {
+            Image(systemName: "info.circle")
+                .font(.title3)
+                .frame(width: 44, height: 44)
+                .contentShape(Rectangle())
+        }
+        .accessibilityLabel(L("about.open"))
     }
 
     private var titleBlock: some View {
