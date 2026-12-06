@@ -8,26 +8,63 @@
 
 /* Begin PBXBuildFile section */
 		0FB64F5403F9D82F783F07E1 /* SpikeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 535F454B142BBCA74980EE6A /* SpikeView.swift */; };
+		176692AAB343A74AC2BF9A00 /* WaveformAnalyzer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3C2F0E76E193B69279358DFF /* WaveformAnalyzer.swift */; };
+		3538BB4ED4BE1EE227F4BEC8 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC8D6A325AA8CBAB7DA447C8 /* Models.swift */; };
+		379B9A9176BEB6ADF6AA49CE /* ToneComposer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E8FDE1EDE9678D173DBC64D /* ToneComposer.swift */; };
+		53D22C7DD4079F3753F5E2BE /* LibraryScanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2955BE1553380C75EE57BC4 /* LibraryScanner.swift */; };
+		6573C7C5E0BC14FD691A4FBC /* ToneExporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = BAD61CA2963049FAEAC29414 /* ToneExporter.swift */; };
 		678544839F330F6C4E364FD9 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 3AB7EF53F8BCC12F4CAB665E /* Assets.xcassets */; };
+		814C019348DD115F04938544 /* ShareSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = B9AD2D89F1DAE13D179653A8 /* ShareSheet.swift */; };
 		AA3D16E206ACFE6ADEB6877A /* RingtoneBoxSpikeApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F0AA3768F24EA9AD6FDDF00 /* RingtoneBoxSpikeApp.swift */; };
+		AAD94099B42E228CD5562237 /* ToneNameRegistry.swift in Sources */ = {isa = PBXBuildFile; fileRef = D2186D1EAA48F20CCA1D798C /* ToneNameRegistry.swift */; };
+		B47846B17EBEA0A1967551C1 /* TonePreview.swift in Sources */ = {isa = PBXBuildFile; fileRef = 41BACB9FB9331FBE28B5604E /* TonePreview.swift */; };
 		C6BA1F94BAEA9BFB03D19E96 /* RingtoneBoxApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8AC7A8FD50713FBC6960FBED /* RingtoneBoxApp.swift */; };
 		C9F026243998BDB6ECCC1599 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 67A905A16E0409461B8D3B24 /* Assets.xcassets */; };
+		E11EADDBF30158F5D5D4B3B6 /* FileImporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 54CC0F360A3D9BC39CD300DE /* FileImporter.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
 		3AB7EF53F8BCC12F4CAB665E /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		3C2F0E76E193B69279358DFF /* WaveformAnalyzer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WaveformAnalyzer.swift; sourceTree = "<group>"; };
+		41BACB9FB9331FBE28B5604E /* TonePreview.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TonePreview.swift; sourceTree = "<group>"; };
 		535F454B142BBCA74980EE6A /* SpikeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpikeView.swift; sourceTree = "<group>"; };
+		54CC0F360A3D9BC39CD300DE /* FileImporter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FileImporter.swift; sourceTree = "<group>"; };
 		67A905A16E0409461B8D3B24 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		75F4BB299CEFC6A3DE768646 /* RingtoneBoxSpike.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = RingtoneBoxSpike.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		7E8FDE1EDE9678D173DBC64D /* ToneComposer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToneComposer.swift; sourceTree = "<group>"; };
 		8AC7A8FD50713FBC6960FBED /* RingtoneBoxApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RingtoneBoxApp.swift; sourceTree = "<group>"; };
 		8F0AA3768F24EA9AD6FDDF00 /* RingtoneBoxSpikeApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RingtoneBoxSpikeApp.swift; sourceTree = "<group>"; };
+		B9AD2D89F1DAE13D179653A8 /* ShareSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareSheet.swift; sourceTree = "<group>"; };
+		BAD61CA2963049FAEAC29414 /* ToneExporter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToneExporter.swift; sourceTree = "<group>"; };
+		CC8D6A325AA8CBAB7DA447C8 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
+		D2186D1EAA48F20CCA1D798C /* ToneNameRegistry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToneNameRegistry.swift; sourceTree = "<group>"; };
 		E64229FFEC5354F2A8823E4C /* RingtoneBox.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = RingtoneBox.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		F2955BE1553380C75EE57BC4 /* LibraryScanner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryScanner.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
+		407868D4CA556ED2ED9DD8A6 /* Install */ = {
+			isa = PBXGroup;
+			children = (
+				B9AD2D89F1DAE13D179653A8 /* ShareSheet.swift */,
+				D2186D1EAA48F20CCA1D798C /* ToneNameRegistry.swift */,
+			);
+			path = Install;
+			sourceTree = "<group>";
+		};
+		5531047D7689FDEA9E39C017 /* Library */ = {
+			isa = PBXGroup;
+			children = (
+				54CC0F360A3D9BC39CD300DE /* FileImporter.swift */,
+				F2955BE1553380C75EE57BC4 /* LibraryScanner.swift */,
+			);
+			path = Library;
+			sourceTree = "<group>";
+		};
 		A5ED4D1BA6D0EF582F3833D6 /* App */ = {
 			isa = PBXGroup;
 			children = (
+				CC8D6A325AA8CBAB7DA447C8 /* Models.swift */,
 				8AC7A8FD50713FBC6960FBED /* RingtoneBoxApp.swift */,
 			);
 			path = App;
@@ -57,6 +94,9 @@
 			children = (
 				3AB7EF53F8BCC12F4CAB665E /* Assets.xcassets */,
 				A5ED4D1BA6D0EF582F3833D6 /* App */,
+				FEAB2B7D8C6B3B307E0F9FE2 /* Audio */,
+				407868D4CA556ED2ED9DD8A6 /* Install */,
+				5531047D7689FDEA9E39C017 /* Library */,
 			);
 			path = RingtoneBox;
 			sourceTree = "<group>";
@@ -68,6 +108,17 @@
 				B281B5DB40AEBEDFC2940672 /* RingtoneBoxSpike */,
 				B25C8B3BB268A8B5BF541046 /* Products */,
 			);
+			sourceTree = "<group>";
+		};
+		FEAB2B7D8C6B3B307E0F9FE2 /* Audio */ = {
+			isa = PBXGroup;
+			children = (
+				7E8FDE1EDE9678D173DBC64D /* ToneComposer.swift */,
+				BAD61CA2963049FAEAC29414 /* ToneExporter.swift */,
+				41BACB9FB9331FBE28B5604E /* TonePreview.swift */,
+				3C2F0E76E193B69279358DFF /* WaveformAnalyzer.swift */,
+			);
+			path = Audio;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -172,7 +223,16 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				E11EADDBF30158F5D5D4B3B6 /* FileImporter.swift in Sources */,
+				53D22C7DD4079F3753F5E2BE /* LibraryScanner.swift in Sources */,
+				3538BB4ED4BE1EE227F4BEC8 /* Models.swift in Sources */,
 				C6BA1F94BAEA9BFB03D19E96 /* RingtoneBoxApp.swift in Sources */,
+				814C019348DD115F04938544 /* ShareSheet.swift in Sources */,
+				379B9A9176BEB6ADF6AA49CE /* ToneComposer.swift in Sources */,
+				6573C7C5E0BC14FD691A4FBC /* ToneExporter.swift in Sources */,
+				AAD94099B42E228CD5562237 /* ToneNameRegistry.swift in Sources */,
+				B47846B17EBEA0A1967551C1 /* TonePreview.swift in Sources */,
+				176692AAB343A74AC2BF9A00 /* WaveformAnalyzer.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
