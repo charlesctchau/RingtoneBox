@@ -60,6 +60,12 @@ targets:
       properties:
         CFBundleDisplayName: RingtoneBox
         CFBundleDevelopmentRegion: zh-Hant
+        CFBundleLocalizations:
+          - zh-Hant
+          - zh-Hans
+          - en
+          - ja
+          - ko
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         UILaunchScreen:

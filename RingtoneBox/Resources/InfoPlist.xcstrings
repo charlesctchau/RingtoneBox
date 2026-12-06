@@ -1,23 +1,41 @@
 {
   "sourceLanguage": "zh-Hant",
-  "version": "1.0",
   "strings": {
     "NSAppleMusicUsageDescription": {
       "extractionState": "manual",
       "localizations": {
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "B2ND RingtoneBox 需要存取您的本機音樂庫，以篩選可用於製作鈴聲的無保護歌曲，所有音訊皆在裝置本機處理。"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "B2ND RingtoneBox reads your local music library to find unprotected songs you can turn into ringtones. All audio is processed on this device."
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "B2ND RingtoneBox は、着信音に使える保護されていない曲を探すためにミュージックライブラリを読み込みます。音声はすべてこの端末内で処理されます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "B2ND RingtoneBox는 벨소리로 만들 수 있는 보호되지 않은 곡을 찾기 위해 음악 보관함을 읽습니다. 모든 오디오는 이 기기에서 처리됩니다."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "B2ND RingtoneBox 需要访问你的本机音乐资料库，以筛选可用于制作铃声的无保护歌曲，所有音频均在设备本机处理。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "B2ND RingtoneBox 需要存取您的本機音樂庫，以篩選可用於製作鈴聲的無保護歌曲，所有音訊皆在裝置本機處理。"
+          }
         }
       }
     }
-  }
+  },
+  "version": "1.0"
 }
