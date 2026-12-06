@@ -1,20 +1,22 @@
 import SwiftUI
 
 struct Wordmark: View {
-    @Environment(\.colorSchemeContrast) private var contrast
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
-        let text = Text(L("app.title").uppercased())
-            .font(.system(.title, design: .monospaced).weight(.heavy))
         Group {
-            if contrast == .increased {
-                text.foregroundStyle(Color.primary)
+            if reduceMotion {
+                Text(L("app.title").uppercased())
+                    .font(.system(size: 20, weight: .heavy, design: .monospaced))
+                    .foregroundStyle(Palette.wordmarkGradient)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.5)
             } else {
-                text.foregroundStyle(Palette.wordmarkGradient)
+                AnimatedBrandTitle(text: "B2ND RINGTONEBOX", size: 20, popOnce: true)
             }
         }
-        .lineLimit(1)
-        .minimumScaleFactor(0.5)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(L("app.title"))
         .accessibilityAddTraits(.isHeader)
     }
 }

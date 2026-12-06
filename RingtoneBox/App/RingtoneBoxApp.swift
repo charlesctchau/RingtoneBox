@@ -6,6 +6,7 @@ struct RingtoneBoxApp: App {
     @State private var scanner = LibraryScanner()
     @Environment(\.scenePhase) private var scenePhase
     @State private var showSplash = true
+    @State private var splashTitleDone = false
 
     var body: some Scene {
         WindowGroup {
@@ -14,7 +15,7 @@ struct RingtoneBoxApp: App {
                     .environment(model)
                     .environment(scanner)
                 if showSplash {
-                    SplashView()
+                    SplashView(onTitleFinished: { splashTitleDone = true })
                         .transition(.opacity)
                         .zIndex(1)
                 }
@@ -22,6 +23,8 @@ struct RingtoneBoxApp: App {
             .preferredColorScheme(.light)
             .task {
                 try? await Task.sleep(nanoseconds: 1_600_000_000)
+                // Never fade before every title letter is visible.
+                while !splashTitleDone { try? await Task.sleep(nanoseconds: 50_000_000) }
                 withAnimation(.easeOut(duration: 0.4)) { showSplash = false }
             }
             .onOpenURL { url in

@@ -4,20 +4,21 @@ import SwiftUI
 struct SplashView: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var appear = false
+    /// Called once every title letter has popped in.
+    var onTitleFinished: () -> Void = {}
 
     var body: some View {
         ZStack {
             Color.white.ignoresSafeArea()
             if !reduceMotion { PixelParticleField().ignoresSafeArea() }
-            Image("LaunchPixel")
+            Image("LaunchMascot")
                 .resizable()
-                .interpolation(.none)
                 .scaledToFit()
                 .frame(width: 189)   // matches the launch logo so launch -> splash has no jump
                 .scaleEffect(appear ? 1.0 : 0.9)
             VStack(spacing: 6) {
                 Spacer()
-                AnimatedBrandTitle(text: "BANANATHESECOND", size: 24)
+                AnimatedBrandTitle(text: "BANANATHESECOND", size: 24, onFinished: onTitleFinished)
                 Text("RINGTONE")
                     .font(.system(size: 16, weight: .black, design: .monospaced))
                     .foregroundStyle(.secondary)
@@ -86,7 +87,12 @@ struct AnimatedBrandTitle: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     let text: String
     var size: CGFloat = 22
+    /// Pop the letters in only the first time any title appears in this launch.
+    var popOnce = false
+    var onFinished: () -> Void = {}
     @State private var shown = 0
+
+    private static var hasPopped = false
 
     var body: some View {
         Group {
@@ -99,11 +105,18 @@ struct AnimatedBrandTitle: View {
             }
         }
         .task {
-            guard !reduceMotion else { return }
+            guard !reduceMotion else { onFinished(); return }
+            if popOnce && Self.hasPopped {
+                shown = text.count
+                onFinished()
+                return
+            }
             for i in 1...text.count {
                 try? await Task.sleep(nanoseconds: 45_000_000)
                 shown = i
             }
+            if popOnce { Self.hasPopped = true }
+            onFinished()
         }
     }
 
@@ -117,6 +130,7 @@ struct AnimatedBrandTitle: View {
                 Text(String(ch))
                     .font(.system(size: size, weight: .black, design: .monospaced))
                     .foregroundStyle(Color(hue: hue, saturation: 0.75, brightness: 0.85))
+                    .fixedSize()
                     .scaleEffect(visible ? (allShown ? 1 : 1 + 0.06 * sin(t * 4 + Double(i) * 0.6)) : 0.2)
                     .opacity(visible ? 1 : 0)
                     .animation(.spring(response: 0.35, dampingFraction: 0.5), value: visible)
