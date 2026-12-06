@@ -16,6 +16,7 @@ struct Stage1PickView: View {
 
     var body: some View {
         B2NDScreen(stage: 1) {
+            if showsSongList { searchField }
             ScrollView {
                 VStack(spacing: 16) {
                     if showLibrary { librarySections } else { heroCard }
@@ -34,14 +35,16 @@ struct Stage1PickView: View {
         }
     }
 
+    private var showsSongList: Bool {
+        showLibrary && scanner.access == .authorized && scanner.hasScanned && !scanner.isScanning
+            && scanner.state == .mixed
+    }
+
     // MARK: Entry
 
     private var heroCard: some View {
         VStack(spacing: 16) {
-            Image("MascotHero")
-                .resizable().scaledToFit()
-                .frame(height: 180)
-                .accessibilityHidden(true)
+            PixelMascot(height: 200)
             Text(L("stage1.hero"))
                 .font(.title.bold())
                 .multilineTextAlignment(.center)
@@ -105,8 +108,7 @@ struct Stage1PickView: View {
     /// Empty-state card with the small mascot.
     private func messageCard<Content: View>(@ViewBuilder _ content: () -> Content) -> some View {
         VStack(spacing: 14) {
-            Image("MascotHero").resizable().scaledToFit().frame(height: 80)
-                .accessibilityHidden(true)
+            PixelMascot(height: 80, decorated: false)
             content()
         }
         .multilineTextAlignment(.center)
@@ -135,14 +137,44 @@ struct Stage1PickView: View {
             }
             .pickerStyle(.segmented)
             Toggle(L("stage1.usableOnly"), isOn: $usableOnly)
+            Text(L("stage1.findHint")).font(.footnote).foregroundStyle(.secondary)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .glassCard()
+
+        if visibleTracks.isEmpty {
+            VStack(spacing: 12) {
+                Text(L("stage1.noResults")).font(.headline)
+                Text(L("stage1.findHint")).font(.footnote).foregroundStyle(.secondary)
+                    .multilineTextAlignment(.center)
+                filesButton
+            }
+            .frame(maxWidth: .infinity)
+            .glassCard()
+        }
+
+        if !visibleTracks.isEmpty { trackList }
+        filesButton
+    }
+
+    private var searchField: some View {
+        HStack {
+            Image(systemName: "magnifyingglass").foregroundStyle(.secondary)
             TextField(L("stage1.search"), text: $query)
                 .textInputAutocapitalization(.never)
                 .autocorrectionDisabled()
-                .padding(12)
-                .background(Color.primary.opacity(0.06), in: RoundedRectangle(cornerRadius: 14))
+            if !query.isEmpty {
+                Button { query = "" } label: { Image(systemName: "xmark.circle.fill") }
+                    .foregroundStyle(.secondary)
+            }
         }
-        .glassCard()
+        .padding(12)
+        .frame(minHeight: 44)
+        .background(.ultraThinMaterial, in: Capsule())
+        .overlay(Capsule().strokeBorder(Color.white.opacity(0.6), lineWidth: 1))
+    }
 
+    private var trackList: some View {
         LazyVStack(spacing: 0) {
             ForEach(visibleTracks) { track in
                 Button {
@@ -163,7 +195,6 @@ struct Stage1PickView: View {
             }
         }
         .glassCard(padding: 16)
-        filesButton
     }
 
     // MARK: Footer

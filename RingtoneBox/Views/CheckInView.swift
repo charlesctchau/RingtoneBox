@@ -88,8 +88,7 @@ struct CheckInView: View {
     @ViewBuilder private func success(_ tone: ExportedTone) -> some View {
         card {
             HStack(spacing: 12) {
-                Image("MascotHero").resizable().scaledToFit().frame(height: 80)
-                    .accessibilityHidden(true)
+                PixelMascot(height: 80, decorated: false)
                 Label(L("checkin.success.done", tone.name), systemImage: "checkmark.circle.fill")
                     .font(.headline).foregroundStyle(Palette.shieldGreen)
             }
