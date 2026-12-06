@@ -45,7 +45,14 @@
 	<key>NSAppleMusicUsageDescription</key>
 	<string>B2ND RingtoneBox 需要存取您的本機音樂庫，以篩選可用於製作鈴聲的無保護歌曲，所有音訊皆在裝置本機處理。</string>
 	<key>UILaunchScreen</key>
-	<dict/>
+	<dict>
+		<key>UIColorName</key>
+		<string>LaunchWhite</string>
+		<key>UIImageName</key>
+		<string>LaunchPixel</string>
+		<key>UIImageRespectsSafeAreaInsets</key>
+		<true/>
+	</dict>
 	<key>UISupportedInterfaceOrientations</key>
 	<array>
 		<string>UIInterfaceOrientationPortrait</string>

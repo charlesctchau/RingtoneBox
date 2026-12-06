@@ -5,20 +5,32 @@ struct RingtoneBoxApp: App {
     @State private var model = AppModel()
     @State private var scanner = LibraryScanner()
     @Environment(\.scenePhase) private var scenePhase
+    @State private var showSplash = true
 
     var body: some Scene {
         WindowGroup {
-            RootView()
-                .preferredColorScheme(.light)
-                .environment(model)
-                .environment(scanner)
-                .onOpenURL { url in
-                    // Inbound "Open In" / Share Sheet intake (e.g. from Voice Memos).
-                    Task { await model.openFile(url: url) }
+            ZStack {
+                RootView()
+                    .environment(model)
+                    .environment(scanner)
+                if showSplash {
+                    SplashView()
+                        .transition(.opacity)
+                        .zIndex(1)
                 }
-                .onChange(of: scenePhase) { _, phase in
-                    model.scenePhaseChanged(phase)
-                }
+            }
+            .preferredColorScheme(.light)
+            .task {
+                try? await Task.sleep(nanoseconds: 1_600_000_000)
+                withAnimation(.easeOut(duration: 0.4)) { showSplash = false }
+            }
+            .onOpenURL { url in
+                // Inbound "Open In" / Share Sheet intake (e.g. from Voice Memos).
+                Task { await model.openFile(url: url) }
+            }
+            .onChange(of: scenePhase) { _, phase in
+                model.scenePhaseChanged(phase)
+            }
         }
     }
 }

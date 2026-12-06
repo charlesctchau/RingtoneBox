@@ -30,6 +30,7 @@
 		814C019348DD115F04938544 /* ShareSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = B9AD2D89F1DAE13D179653A8 /* ShareSheet.swift */; };
 		81B4D7DAD6B6EAFF4A7CA488 /* NameCheckView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A8639BB46ACC71774DAE9E5 /* NameCheckView.swift */; };
 		9F6709DAE68C332C5B737AF4 /* CheckInView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3193B45B1F8F131F36237A90 /* CheckInView.swift */; };
+		A41D659EBB71F61533D60453 /* Splash.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC5E3CCD3300B9C14C6A107A /* Splash.swift */; };
 		AA3D16E206ACFE6ADEB6877A /* RingtoneBoxSpikeApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F0AA3768F24EA9AD6FDDF00 /* RingtoneBoxSpikeApp.swift */; };
 		AAD94099B42E228CD5562237 /* ToneNameRegistry.swift in Sources */ = {isa = PBXBuildFile; fileRef = D2186D1EAA48F20CCA1D798C /* ToneNameRegistry.swift */; };
 		AD6D011A665CEED78AB9F86A /* WaveformWindowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 87F1665592B2BDF62A50FE17 /* WaveformWindowView.swift */; };
@@ -74,6 +75,7 @@
 		D2186D1EAA48F20CCA1D798C /* ToneNameRegistry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToneNameRegistry.swift; sourceTree = "<group>"; };
 		D55CCBC65E1738304D543AD3 /* PixelMascot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PixelMascot.swift; sourceTree = "<group>"; };
 		E64229FFEC5354F2A8823E4C /* RingtoneBox.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = RingtoneBox.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		EC5E3CCD3300B9C14C6A107A /* Splash.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Splash.swift; sourceTree = "<group>"; };
 		F060FBF82C90CE8FCD37B5E2 /* B2NDBackground.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = B2NDBackground.swift; sourceTree = "<group>"; };
 		F2955BE1553380C75EE57BC4 /* LibraryScanner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryScanner.swift; sourceTree = "<group>"; };
 		F532383F781978400AA85B9B /* ButtonStyles.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ButtonStyles.swift; sourceTree = "<group>"; };
@@ -81,6 +83,14 @@
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
+		245856567A110515C7DE34C0 /* Brand */ = {
+			isa = PBXGroup;
+			children = (
+				EC5E3CCD3300B9C14C6A107A /* Splash.swift */,
+			);
+			path = Brand;
+			sourceTree = "<group>";
+		};
 		407868D4CA556ED2ED9DD8A6 /* Install */ = {
 			isa = PBXGroup;
 			children = (
@@ -158,6 +168,7 @@
 				3AB7EF53F8BCC12F4CAB665E /* Assets.xcassets */,
 				A5ED4D1BA6D0EF582F3833D6 /* App */,
 				FEAB2B7D8C6B3B307E0F9FE2 /* Audio */,
+				245856567A110515C7DE34C0 /* Brand */,
 				407868D4CA556ED2ED9DD8A6 /* Install */,
 				5531047D7689FDEA9E39C017 /* Library */,
 				94CC8E820D5778989EEBF9AA /* Resources */,
@@ -323,6 +334,7 @@
 				32F94C7734570B740E492465 /* PixelMascot.swift in Sources */,
 				C6BA1F94BAEA9BFB03D19E96 /* RingtoneBoxApp.swift in Sources */,
 				814C019348DD115F04938544 /* ShareSheet.swift in Sources */,
+				A41D659EBB71F61533D60453 /* Splash.swift in Sources */,
 				0F8F60ACD2EA89104722E8F1 /* Stage1PickView.swift in Sources */,
 				5F9D16383899CC57A82ADD6D /* Stage2MomentView.swift in Sources */,
 				7350CD258E442E5F02A861E6 /* Stage3InstallView.swift in Sources */,
