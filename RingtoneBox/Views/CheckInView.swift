@@ -13,100 +13,132 @@ struct CheckInView: View {
     @State private var copiedSummary = false
 
     var body: some View {
-        NavigationStack {
+        ZStack {
+            B2NDBackground()
             if let tone = model.exported {
-                Form {
-                    switch step {
-                    case .choose: choose(tone)
-                    case .success: success(tone)
-                    case .duplicate: duplicate(tone)
-                    case .other: other(tone)
-                    }
-                }
-                .navigationTitle(L("checkin.title"))
-                .navigationBarTitleDisplayMode(.inline)
-                .toolbar {
-                    if step != .choose {
-                        ToolbarItem(placement: .topBarLeading) {
-                            Button(L("common.back")) { step = .choose }
+                VStack(spacing: 14) {
+                    topBar
+                    ScrollView {
+                        VStack(spacing: 16) {
+                            switch step {
+                            case .choose: choose(tone)
+                            case .success: success(tone)
+                            case .duplicate: duplicate(tone)
+                            case .other: other(tone)
+                            }
                         }
+                        .padding(.vertical, 4)
                     }
+                    .scrollIndicators(.hidden)
                 }
+                .padding(.horizontal, 16)
             }
         }
         .presentationDetents([.large])
+    }
+
+    private var topBar: some View {
+        HStack {
+            if step != .choose {
+                Button(L("common.back")) { step = .choose }
+            }
+            Spacer()
+            Text(L("checkin.title")).font(.headline)
+            Spacer()
+            if step != .choose { Color.clear.frame(width: 44, height: 1) }
+        }
+        .frame(minHeight: 44)
+        .padding(.top, 8)
+    }
+
+    private func card<Content: View>(@ViewBuilder _ content: () -> Content) -> some View {
+        VStack(alignment: .leading, spacing: 12) { content() }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .glassCard()
     }
 
     // MARK: Steps
 
     @ViewBuilder private func choose(_ tone: ExportedTone) -> some View {
         if tone.mode == .alert {
-            Section(L("checkin.alertGuide.title")) {
+            card {
+                Text(L("checkin.alertGuide.title")).font(.headline)
                 Text(L("checkin.alertGuide.step1", tone.name))
                 Text(L("checkin.alertGuide.step2"))
                 copyNameButton(tone)
             }
         }
-        Section(L("checkin.question")) {
-            Button(L("checkin.success")) {
-                ToneNameRegistry.register(tone.name)
-                step = .success
-            }
-            Button(L("checkin.duplicate")) {
-                // iOS already has this name, so remember it and prefill the next free suffix.
-                ToneNameRegistry.register(tone.name)
-                newName = ToneNameRegistry.uniqueName(tone.name)
-                step = .duplicate
-            }
-            Button(L("checkin.other")) { step = .other }
+        Text(L("checkin.question")).font(.headline).frame(maxWidth: .infinity, alignment: .leading)
+        Button(L("checkin.success")) {
+            ToneNameRegistry.register(tone.name)
+            step = .success
         }
+        .buttonStyle(.b2ndPrimary)
+        Button(L("checkin.duplicate")) {
+            // iOS already has this name, so remember it and prefill the next free suffix.
+            ToneNameRegistry.register(tone.name)
+            newName = ToneNameRegistry.uniqueName(tone.name)
+            step = .duplicate
+        }
+        .buttonStyle(.b2ndSecondary)
+        Button(L("checkin.other")) { step = .other }
+            .buttonStyle(.b2ndSecondary)
     }
 
     @ViewBuilder private func success(_ tone: ExportedTone) -> some View {
-        Section {
-            Label(L("checkin.success.done", tone.name), systemImage: "checkmark.circle.fill")
-                .foregroundStyle(.green)
-        }
-        Section(L("checkin.sim.title")) { Text(L("checkin.sim.body")) }
-        Section(L("checkin.contact.title")) { Text(L("checkin.contact.body")) }
-        Section {
-            Button(L("common.done")) {
-                dismiss()
-                model.finish()
+        card {
+            HStack(spacing: 12) {
+                Image("MascotHero").resizable().scaledToFit().frame(height: 80)
+                    .accessibilityHidden(true)
+                Label(L("checkin.success.done", tone.name), systemImage: "checkmark.circle.fill")
+                    .font(.headline).foregroundStyle(Palette.shieldGreen)
             }
         }
+        card {
+            Text(L("checkin.sim.title")).font(.headline)
+            Text(L("checkin.sim.body"))
+        }
+        card {
+            Text(L("checkin.contact.title")).font(.headline)
+            Text(L("checkin.contact.body"))
+        }
+        Button(L("common.done")) {
+            dismiss()
+            model.finish()
+        }
+        .buttonStyle(.b2ndPrimary)
     }
 
     @ViewBuilder private func duplicate(_ tone: ExportedTone) -> some View {
-        Section {
-            TextField(L("name.field"), text: $newName).autocorrectionDisabled()
-        } header: {
-            Text(L("checkin.dup.header"))
-        } footer: {
-            Text(L("checkin.dup.footer"))
+        card {
+            Text(L("checkin.dup.header")).font(.headline)
+            TextField(L("name.field"), text: $newName)
+                .autocorrectionDisabled()
+                .padding(12)
+                .background(Color.primary.opacity(0.06), in: RoundedRectangle(cornerRadius: 14))
+            Text(L("checkin.dup.footer")).font(.footnote).foregroundStyle(.secondary)
         }
-        Section {
-            Button {
-                reshareRenamed(tone)
-            } label: {
-                Text(L("checkin.dup.reshare")).background(ShareAnchorView(anchor: anchor))
-            }
-            .disabled(ToneNameRegistry.sanitize(newName).isEmpty)
+        Button {
+            reshareRenamed(tone)
+        } label: {
+            Text(L("checkin.dup.reshare")).background(ShareAnchorView(anchor: anchor))
         }
+        .buttonStyle(.b2ndPrimary)
+        .disabled(ToneNameRegistry.sanitize(newName).isEmpty)
     }
 
     @ViewBuilder private func other(_ tone: ExportedTone) -> some View {
-        Section(L("checkin.other.title")) {
+        card {
+            Text(L("checkin.other.title")).font(.headline)
             Text(L("checkin.other.body"))
         }
-        Section {
-            Button {
-                UIPasteboard.general.string = summary(tone)
-                copiedSummary = true
-            } label: {
-                Label(copiedSummary ? L("install.copied") : L("checkin.other.copy"), systemImage: "doc.on.doc")
-            }
+        Button {
+            UIPasteboard.general.string = summary(tone)
+            copiedSummary = true
+        } label: {
+            Label(copiedSummary ? L("install.copied") : L("checkin.other.copy"), systemImage: "doc.on.doc")
         }
+        .buttonStyle(.b2ndSecondary)
     }
 
     // MARK: Actions
