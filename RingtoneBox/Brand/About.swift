@@ -11,8 +11,8 @@ enum AppLinks {
     static let facebook = "https://www.facebook.com/charlesctchau"
     static let x = "https://x.com/charlesctchau"
     /// The RingtoneBox repo is not public, so this points at the author's profile.
-    static let github = "https://github.com/charlesctchau"
-    static let isOpenSource = false
+    static let github = "https://github.com/charlesctchau/RingtoneBox"
+    static let isOpenSource = true
     /// TODO: set to the numeric Apple ID from App Store Connect > RingtoneBox > App Information.
     static let appleID: String? = nil
     static var appStoreReview: String? {

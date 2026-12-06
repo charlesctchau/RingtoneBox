@@ -3,3 +3,10 @@ xcuserdata/
 DerivedData/
 *.xcuserstate
 build/
+.team_id
+.device_udid
+*.p8
+.env
+*.ipa
+*.xcarchive
+AppStoreShots/
