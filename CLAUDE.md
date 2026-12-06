@@ -1,6 +1,6 @@
 # RingtoneBox repo
 
-B2ND RingtoneBox: offline iOS ringtone maker (BananaTheSecond suite). Design spec lives in the claude.ai Project "B2nd RingtoneBox" (design document v6.0).
+B2ND RingtoneBox: offline iOS ringtone maker (BananaTheSecond suite). Design spec lives in the claude.ai Project "B2nd RingtoneBox" (design document v6.2; repo copy in docs/design-v6.2.md).
 
 ## Layout
 - `RingtoneBox/` — v1 app target (iOS 26.0, bundle com.ctchau.RingtoneBox).
