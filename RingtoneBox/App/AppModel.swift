@@ -40,6 +40,12 @@ final class AppModel {
     }
 
     func openLibrary(track: LibraryTrack) async {
+        #if DEBUG
+        if Demo.isOn {
+            await load { try await Demo.source(title: track.title, artist: track.artist) }
+            return
+        }
+        #endif
         guard let url = track.assetURL else { return }
         await load { try await AudioIntake.makeSource(url: url, title: track.title, artist: track.artist) }
     }

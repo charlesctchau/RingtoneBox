@@ -23,7 +23,7 @@ struct Wordmark: View {
 
 /// OFFLINE badge; tapping explains what "offline" means (popover on iPad, small sheet on iPhone).
 struct OfflineBadge: View {
-    @State private var showInfo = false
+    @State private var showInfo = Demo.screen == "offline"
     private var isPad: Bool { UIDevice.current.userInterfaceIdiom == .pad }
 
     var body: some View {

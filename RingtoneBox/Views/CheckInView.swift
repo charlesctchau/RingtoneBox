@@ -7,7 +7,7 @@ struct CheckInView: View {
 
     private enum Step { case choose, success, duplicate, other }
 
-    @State private var step: Step = .choose
+    @State private var step: Step = Demo.screen == "success" ? .success : .choose
     @State private var newName = ""
     @State private var anchor = ShareAnchor()
     @State private var copiedSummary = false

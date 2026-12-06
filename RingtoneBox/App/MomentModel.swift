@@ -54,6 +54,10 @@ final class MomentModel {
             }
             bins = result
             refreshCandidates()
+            #if DEBUG
+            // Demo mode: park the window on the first highlight.
+            if Demo.isOn, let first = candidates.first { setStart(first) }
+            #endif
         } catch {
             // Without a waveform the window can still be positioned manually.
         }

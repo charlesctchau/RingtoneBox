@@ -5,7 +5,7 @@ struct RingtoneBoxApp: App {
     @State private var model = AppModel()
     @State private var scanner = LibraryScanner()
     @Environment(\.scenePhase) private var scenePhase
-    @State private var showSplash = true
+    @State private var showSplash = Demo.screen == nil
     @State private var splashTitleDone = false
 
     var body: some Scene {
@@ -22,6 +22,10 @@ struct RingtoneBoxApp: App {
             }
             .preferredColorScheme(.light)
             .task {
+                #if DEBUG
+                await Demo.apply(model: model)
+                #endif
+                guard showSplash else { return }
                 try? await Task.sleep(nanoseconds: 1_600_000_000)
                 // Never fade before every title letter is visible.
                 while !splashTitleDone { try? await Task.sleep(nanoseconds: 50_000_000) }

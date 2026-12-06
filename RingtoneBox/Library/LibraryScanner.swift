@@ -27,8 +27,18 @@ final class LibraryScanner {
     private(set) var hasScanned = false
     private(set) var isScanning = false
 
-    var total: Int { tracks.count }
-    var usableCount: Int { tracks.filter { $0.bucket == .usable }.count }
+    var total: Int {
+        #if DEBUG
+        if Demo.isOn { return 13_506 }
+        #endif
+        return tracks.count
+    }
+    var usableCount: Int {
+        #if DEBUG
+        if Demo.isOn { return 230 }
+        #endif
+        return tracks.filter { $0.bucket == .usable }.count
+    }
     var cloudCount: Int { tracks.filter { $0.bucket == .cloud }.count }
 
     var state: LibraryState {
@@ -41,6 +51,9 @@ final class LibraryScanner {
     init() { refreshAccess() }
 
     func refreshAccess() {
+        #if DEBUG
+        if Demo.isOn { access = .authorized; return }
+        #endif
         switch MPMediaLibrary.authorizationStatus() {
         case .authorized: access = .authorized
         case .notDetermined: access = .notDetermined
@@ -61,6 +74,14 @@ final class LibraryScanner {
     func scan() async {
         guard !isScanning else { return }
         isScanning = true
+        #if DEBUG
+        if Demo.isOn {
+            tracks = Demo.tracks
+            hasScanned = true
+            isScanning = false
+            return
+        }
+        #endif
         tracks = await Self.fetchTracks()
         hasScanned = true
         isScanning = false

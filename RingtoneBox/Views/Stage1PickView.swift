@@ -7,7 +7,7 @@ struct Stage1PickView: View {
 
     private enum SortOrder: String, CaseIterable { case recent, title }
 
-    @State private var showLibrary = false
+    @State private var showLibrary = Demo.screen == "library"
     @State private var showImporter = false
     @State private var query = ""
     @State private var sort: SortOrder = .recent

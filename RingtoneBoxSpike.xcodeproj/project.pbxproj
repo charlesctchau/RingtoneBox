@@ -11,6 +11,7 @@
 		0FB64F5403F9D82F783F07E1 /* SpikeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 535F454B142BBCA74980EE6A /* SpikeView.swift */; };
 		1223D00E2D5A1B6ADE07897D /* Wordmark.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06AB52402538B55406751A18 /* Wordmark.swift */; };
 		176692AAB343A74AC2BF9A00 /* WaveformAnalyzer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3C2F0E76E193B69279358DFF /* WaveformAnalyzer.swift */; };
+		1956FA06F1D2C9E302B5CB23 /* Demo.swift in Sources */ = {isa = PBXBuildFile; fileRef = D16C120B607C35F7232AE96A /* Demo.swift */; };
 		25161F5D8DD7E99DE2EAE5D6 /* B2NDScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7B5E4CF521D75BBB86C44104 /* B2NDScreen.swift */; };
 		2F313A6D87B687EC9CA2FB6D /* PixelSprites.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8FC6B70BEBA542772902B46D /* PixelSprites.swift */; };
 		32F94C7734570B740E492465 /* PixelMascot.swift in Sources */ = {isa = PBXBuildFile; fileRef = D55CCBC65E1738304D543AD3 /* PixelMascot.swift */; };
@@ -78,6 +79,7 @@
 		CC8D6A325AA8CBAB7DA447C8 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
 		CE91031E5AB0B7D0A4836E39 /* InfoPlist.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = InfoPlist.xcstrings; sourceTree = "<group>"; };
 		CFEE6CB1674451465F5821F3 /* Stage2MomentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Stage2MomentView.swift; sourceTree = "<group>"; };
+		D16C120B607C35F7232AE96A /* Demo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Demo.swift; sourceTree = "<group>"; };
 		D2186D1EAA48F20CCA1D798C /* ToneNameRegistry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToneNameRegistry.swift; sourceTree = "<group>"; };
 		D55CCBC65E1738304D543AD3 /* PixelMascot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PixelMascot.swift; sourceTree = "<group>"; };
 		E64229FFEC5354F2A8823E4C /* RingtoneBox.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = RingtoneBox.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -145,6 +147,7 @@
 			isa = PBXGroup;
 			children = (
 				997DF9EBFB71D89441AAEC69 /* AppModel.swift */,
+				D16C120B607C35F7232AE96A /* Demo.swift */,
 				CC8D6A325AA8CBAB7DA447C8 /* Models.swift */,
 				88F393A93A9AA133ABA2DC77 /* MomentModel.swift */,
 				8AC7A8FD50713FBC6960FBED /* RingtoneBoxApp.swift */,
@@ -271,11 +274,11 @@
 				LastUpgradeCheck = 1600;
 				TargetAttributes = {
 					4AF65CC44B3DF1383BBF006C = {
-						DevelopmentTeam = JAG36BFG9V;
+						DevelopmentTeam = "${DEVELOPMENT_TEAM}";
 						ProvisioningStyle = Automatic;
 					};
 					8E941D49B5BC2649B072D814 = {
-						DevelopmentTeam = JAG36BFG9V;
+						DevelopmentTeam = "${DEVELOPMENT_TEAM}";
 						ProvisioningStyle = Automatic;
 					};
 				};
@@ -286,6 +289,9 @@
 			knownRegions = (
 				Base,
 				en,
+				ja,
+				ko,
+				"zh-Hans",
 				"zh-Hant",
 			);
 			mainGroup = EE90CBF99BCBF8A5EEC337BF;
@@ -334,6 +340,7 @@
 				25161F5D8DD7E99DE2EAE5D6 /* B2NDScreen.swift in Sources */,
 				662D43E2CDCB195CF1FBDA84 /* ButtonStyles.swift in Sources */,
 				9F6709DAE68C332C5B737AF4 /* CheckInView.swift in Sources */,
+				1956FA06F1D2C9E302B5CB23 /* Demo.swift in Sources */,
 				E11EADDBF30158F5D5D4B3B6 /* FileImporter.swift in Sources */,
 				36D65F973493FE340F10EF7A /* GlassCard.swift in Sources */,
 				53D22C7DD4079F3753F5E2BE /* LibraryScanner.swift in Sources */,
@@ -442,7 +449,7 @@
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = JAG36BFG9V;
+				DEVELOPMENT_TEAM = "${DEVELOPMENT_TEAM}";
 				INFOPLIST_FILE = RingtoneBox/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -466,7 +473,7 @@
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = JAG36BFG9V;
+				DEVELOPMENT_TEAM = "${DEVELOPMENT_TEAM}";
 				INFOPLIST_FILE = RingtoneBox/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -545,7 +552,7 @@
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = JAG36BFG9V;
+				DEVELOPMENT_TEAM = "${DEVELOPMENT_TEAM}";
 				INFOPLIST_FILE = RingtoneBoxSpike/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -567,7 +574,7 @@
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = JAG36BFG9V;
+				DEVELOPMENT_TEAM = "${DEVELOPMENT_TEAM}";
 				INFOPLIST_FILE = RingtoneBoxSpike/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LD_RUNPATH_SEARCH_PATHS = (
