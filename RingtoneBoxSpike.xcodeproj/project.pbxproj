@@ -8,21 +8,35 @@
 
 /* Begin PBXBuildFile section */
 		0FB64F5403F9D82F783F07E1 /* SpikeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 535F454B142BBCA74980EE6A /* SpikeView.swift */; };
+		678544839F330F6C4E364FD9 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 3AB7EF53F8BCC12F4CAB665E /* Assets.xcassets */; };
 		AA3D16E206ACFE6ADEB6877A /* RingtoneBoxSpikeApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F0AA3768F24EA9AD6FDDF00 /* RingtoneBoxSpikeApp.swift */; };
+		C6BA1F94BAEA9BFB03D19E96 /* RingtoneBoxApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8AC7A8FD50713FBC6960FBED /* RingtoneBoxApp.swift */; };
 		C9F026243998BDB6ECCC1599 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 67A905A16E0409461B8D3B24 /* Assets.xcassets */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		3AB7EF53F8BCC12F4CAB665E /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		535F454B142BBCA74980EE6A /* SpikeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpikeView.swift; sourceTree = "<group>"; };
 		67A905A16E0409461B8D3B24 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
-		75F4BB299CEFC6A3DE768646 /* RingtoneBoxSpike.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = RingtoneBoxSpike.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		75F4BB299CEFC6A3DE768646 /* RingtoneBoxSpike.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = RingtoneBoxSpike.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		8AC7A8FD50713FBC6960FBED /* RingtoneBoxApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RingtoneBoxApp.swift; sourceTree = "<group>"; };
 		8F0AA3768F24EA9AD6FDDF00 /* RingtoneBoxSpikeApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RingtoneBoxSpikeApp.swift; sourceTree = "<group>"; };
+		E64229FFEC5354F2A8823E4C /* RingtoneBox.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = RingtoneBox.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
+		A5ED4D1BA6D0EF582F3833D6 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				8AC7A8FD50713FBC6960FBED /* RingtoneBoxApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
 		B25C8B3BB268A8B5BF541046 /* Products */ = {
 			isa = PBXGroup;
 			children = (
+				E64229FFEC5354F2A8823E4C /* RingtoneBox.app */,
 				75F4BB299CEFC6A3DE768646 /* RingtoneBoxSpike.app */,
 			);
 			name = Products;
@@ -38,9 +52,19 @@
 			path = RingtoneBoxSpike;
 			sourceTree = "<group>";
 		};
+		C12F969D88594F6B9F1C605D /* RingtoneBox */ = {
+			isa = PBXGroup;
+			children = (
+				3AB7EF53F8BCC12F4CAB665E /* Assets.xcassets */,
+				A5ED4D1BA6D0EF582F3833D6 /* App */,
+			);
+			path = RingtoneBox;
+			sourceTree = "<group>";
+		};
 		EE90CBF99BCBF8A5EEC337BF = {
 			isa = PBXGroup;
 			children = (
+				C12F969D88594F6B9F1C605D /* RingtoneBox */,
 				B281B5DB40AEBEDFC2940672 /* RingtoneBoxSpike */,
 				B25C8B3BB268A8B5BF541046 /* Products */,
 			);
@@ -49,6 +73,24 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		4AF65CC44B3DF1383BBF006C /* RingtoneBox */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B369B8FD11DAB2F9AC5FB42D /* Build configuration list for PBXNativeTarget "RingtoneBox" */;
+			buildPhases = (
+				348BCBBBE0154A21E1E55923 /* Sources */,
+				B7A32E8E4685960D069B4BA3 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = RingtoneBox;
+			packageProductDependencies = (
+			);
+			productName = RingtoneBox;
+			productReference = E64229FFEC5354F2A8823E4C /* RingtoneBox.app */;
+			productType = "com.apple.product-type.application";
+		};
 		8E941D49B5BC2649B072D814 /* RingtoneBoxSpike */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = D91DA59D52F6B48F002F6BFE /* Build configuration list for PBXNativeTarget "RingtoneBoxSpike" */;
@@ -76,7 +118,12 @@
 				BuildIndependentTargetsInParallel = YES;
 				LastUpgradeCheck = 1600;
 				TargetAttributes = {
+					4AF65CC44B3DF1383BBF006C = {
+						DevelopmentTeam = JAG36BFG9V;
+						ProvisioningStyle = Automatic;
+					};
 					8E941D49B5BC2649B072D814 = {
+						DevelopmentTeam = JAG36BFG9V;
 						ProvisioningStyle = Automatic;
 					};
 				};
@@ -96,6 +143,7 @@
 			projectRoot = "";
 			targets = (
 				8E941D49B5BC2649B072D814 /* RingtoneBoxSpike */,
+				4AF65CC44B3DF1383BBF006C /* RingtoneBox */,
 			);
 		};
 /* End PBXProject section */
@@ -109,9 +157,25 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		B7A32E8E4685960D069B4BA3 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				678544839F330F6C4E364FD9 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		348BCBBBE0154A21E1E55923 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C6BA1F94BAEA9BFB03D19E96 /* RingtoneBoxApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		D2BE1ED37E90156EE146D5A4 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -186,6 +250,54 @@
 			};
 			name = Debug;
 		};
+		16B5CAF79A33442D25118124 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = JAG36BFG9V;
+				INFOPLIST_FILE = RingtoneBox/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.ctchau.RingtoneBox;
+				SDKROOT = iphoneos;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		2C7A0D1F782D871C2AB057BB /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = JAG36BFG9V;
+				INFOPLIST_FILE = RingtoneBox/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.ctchau.RingtoneBox;
+				SDKROOT = iphoneos;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
 		6A04A610B25DB4C29A1AAA1C /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -247,6 +359,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = JAG36BFG9V;
 				INFOPLIST_FILE = RingtoneBoxSpike/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
@@ -254,6 +367,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
+				MARKETING_VERSION = 0.1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.ctchau.RingtoneBoxSpike;
 				SDKROOT = iphoneos;
 				SWIFT_VERSION = 6.0;
@@ -267,6 +381,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = JAG36BFG9V;
 				INFOPLIST_FILE = RingtoneBoxSpike/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
@@ -274,6 +389,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
+				MARKETING_VERSION = 0.1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.ctchau.RingtoneBoxSpike;
 				SDKROOT = iphoneos;
 				SWIFT_VERSION = 6.0;
@@ -284,6 +400,15 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
+		B369B8FD11DAB2F9AC5FB42D /* Build configuration list for PBXNativeTarget "RingtoneBox" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				2C7A0D1F782D871C2AB057BB /* Debug */,
+				16B5CAF79A33442D25118124 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
 		BFA05029A623AD7A131660AD /* Build configuration list for PBXProject "RingtoneBoxSpike" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
