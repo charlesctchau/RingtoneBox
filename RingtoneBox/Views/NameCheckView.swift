@@ -20,7 +20,7 @@ struct NameCheckView: View {
     }
 
     var body: some View {
-        B2NDScreen(stage: 3, backTo: 2) {
+        B2NDScreen(stage: 3, backTo: 2, bottomCTA: AnyView(makeButton)) {
             ScrollView {
                 VStack(spacing: 16) {
                     VStack(alignment: .leading, spacing: 10) {
@@ -40,17 +40,6 @@ struct NameCheckView: View {
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .glassCard()
 
-                    Button {
-                        Task { await makeTone() }
-                    } label: {
-                        HStack {
-                            PixelLabel(L("name.make"), icon: .bell)
-                            if isExporting { ProgressView() }
-                        }
-                    }
-                    .buttonStyle(.b2ndExport)
-                    .disabled(resolved.isEmpty || isExporting)
-
                     if failed {
                         Text(L("name.failed")).foregroundStyle(.red)
                     }
@@ -66,6 +55,19 @@ struct NameCheckView: View {
                 renamedTo = name != base ? name : nil
             }
         }
+    }
+
+    private var makeButton: some View {
+        Button {
+            Task { await makeTone() }
+        } label: {
+            HStack {
+                PixelLabel(L("name.make"), icon: .bell)
+                if isExporting { ProgressView() }
+            }
+        }
+        .buttonStyle(.b2ndExport)
+        .disabled(resolved.isEmpty || isExporting)
     }
 
     /// Writes the collision-free name back into the field so it matches what gets exported.

@@ -1,18 +1,40 @@
 import SwiftUI
 
+struct ButtonMetrics: Equatable {
+    var height: CGFloat
+    var horizontalPadding: CGFloat
+    static let standard = ButtonMetrics(height: 56, horizontalPadding: 20)
+    static let bar = ButtonMetrics(height: 52, horizontalPadding: 12)
+    static let transport = ButtonMetrics(height: 56, horizontalPadding: 6)
+}
+
+private struct ButtonMetricsKey: EnvironmentKey {
+    static let defaultValue = ButtonMetrics.standard
+}
+
+extension EnvironmentValues {
+    var b2ndButtonMetrics: ButtonMetrics {
+        get { self[ButtonMetricsKey.self] }
+        set { self[ButtonMetricsKey.self] = newValue }
+    }
+}
+
 private struct B2NDButtonBody<Background: ShapeStyle>: View {
     let configuration: ButtonStyleConfiguration
     let background: Background
     let foreground: Color
     @Environment(\.isEnabled) private var isEnabled
+    @Environment(\.b2ndButtonMetrics) private var metrics
 
     var body: some View {
         configuration.label
             .font(.headline)
             .multilineTextAlignment(.center)
             .foregroundStyle(foreground)
-            .frame(maxWidth: .infinity, minHeight: 56)
-            .padding(.horizontal, 20)
+            .lineLimit(2)
+            .minimumScaleFactor(0.8)
+            .frame(maxWidth: .infinity, minHeight: metrics.height)
+            .padding(.horizontal, metrics.horizontalPadding)
             .background(background, in: Capsule())
             .opacity(isEnabled ? (configuration.isPressed ? 0.8 : 1) : 0.45)
     }

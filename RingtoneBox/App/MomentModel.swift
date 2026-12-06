@@ -15,7 +15,6 @@ final class MomentModel {
     private(set) var bins: [Float] = []
     private(set) var isAnalyzing = true
     private(set) var candidates: [Double] = []
-    private var candidateIndex = -1
     private var analysisTask: Task<Void, Never>?
     private var resumeAfterDrag = false
 
@@ -27,13 +26,10 @@ final class MomentModel {
     /// Small and large nudge steps in seconds.
     var nudgeSteps: (small: Double, large: Double) { mode == .alert ? (0.1, 0.5) : (0.1, 1.0) }
 
-    /// "n/N" while the window sits on a recommendation, "–/N" once it has been moved away.
-    var candidateLabel: String {
-        let total = candidates.count
-        if candidates.indices.contains(candidateIndex), abs(candidates[candidateIndex] - start) < 0.05 {
-            return "\(candidateIndex + 1)/\(total)"
-        }
-        return "–/\(total)"
+    /// Index of the recommendation nearest the current window, as "n/N".
+    var candidateLabel: String? {
+        guard let i = candidates.indices.min(by: { abs(candidates[$0] - start) < abs(candidates[$1] - start) }) else { return nil }
+        return "\(i + 1)/\(candidates.count)"
     }
 
     init(source: SourceAudio) {
@@ -66,7 +62,6 @@ final class MomentModel {
 
     private func refreshCandidates() {
         candidates = WaveformAnalyzer.candidateStarts(bins: bins, duration: duration, windowLength: length)
-        candidateIndex = -1
     }
 
     private func modeChanged() {
@@ -110,17 +105,12 @@ final class MomentModel {
     /// Moves to the next recommendation; after the last one it steps by whole windows, then wraps.
     func nextSection() {
         pushUndo()
-        let next = candidateIndex + 1
-        if candidates.indices.contains(next) {
-            candidateIndex = next
-            setStart(candidates[next])
+        if let target = candidates.first(where: { $0 > start + 0.05 }) {
+            setStart(target)
         } else if start < maxStart - 0.01 {
             setStart(start + length)
-        } else if let first = candidates.first {
-            candidateIndex = 0
-            setStart(first)
         } else {
-            setStart(0)
+            setStart(candidates.first ?? 0)
         }
         restartIfPlaying()
     }
@@ -128,17 +118,12 @@ final class MomentModel {
     /// Moves to the previous recommendation; before the first one it steps back by whole windows, then wraps.
     func previousSection() {
         pushUndo()
-        let previous = candidateIndex - 1
-        if candidateIndex > 0, candidates.indices.contains(previous) {
-            candidateIndex = previous
-            setStart(candidates[previous])
+        if let target = candidates.last(where: { $0 < start - 0.05 }) {
+            setStart(target)
         } else if start > 0.01 {
             setStart(start - length)
-        } else if let last = candidates.last {
-            candidateIndex = candidates.count - 1
-            setStart(last)
         } else {
-            setStart(maxStart)
+            setStart(candidates.last ?? maxStart)
         }
         restartIfPlaying()
     }

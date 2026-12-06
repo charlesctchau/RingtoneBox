@@ -50,6 +50,23 @@ struct SupportBar: View {
     }
 }
 
+/// Square heart button beside the pinned CTA; opens About.
+struct HeartButton: View {
+    @State private var showSupport = false
+
+    var body: some View {
+        Button { showSupport = true } label: {
+            PixelIconView(icon: .heart, size: 28)
+                .frame(width: 52, height: 52)
+                .glassCard(padding: 0, cornerRadius: 26)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(L("about.open"))
+        .sheet(isPresented: $showSupport) { SupportView() }
+    }
+}
+
 // MARK: - Success counter, review prompt and one-time support card
 
 enum SupportPrompt {
@@ -131,7 +148,7 @@ struct SupportView: View {
                             .glassCard(padding: 0, cornerRadius: 22)
                     }
 
-                    PixelMascotView(height: 110)
+                    MascotBobView(height: 110)
 
                     Text(isFirstTimeCard ? L("about.milestone_card") : L("about.title", AppLinks.brand))
                         .font(.system(.title3, design: .rounded).bold())

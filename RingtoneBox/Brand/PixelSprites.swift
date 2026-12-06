@@ -37,6 +37,34 @@ struct PixelMascotView: View {
     }
 }
 
+/// RingtoneBox pixel banana with a gentle two-step bob; static under Reduce Motion.
+struct MascotBobView: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    var height: CGFloat = 110
+
+    var body: some View {
+        Group {
+            if reduceMotion {
+                image(up: false)
+            } else {
+                TimelineView(.periodic(from: .now, by: 0.6)) { context in
+                    image(up: Int(context.date.timeIntervalSinceReferenceDate / 0.6) % 2 == 0)
+                }
+            }
+        }
+        .accessibilityHidden(true)
+    }
+
+    private func image(up: Bool) -> some View {
+        Image("MascotPixel")
+            .resizable()
+            .interpolation(.none)
+            .scaledToFit()
+            .frame(height: height)
+            .offset(y: up ? -3 : 0)
+    }
+}
+
 /// Pure SwiftUI 8-bit pixel art renderer.
 struct PixelSpriteView: View {
     let grid: [String]

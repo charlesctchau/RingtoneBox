@@ -9,6 +9,10 @@ struct B2NDScreen<Content: View>: View {
     var backTo: Int?
     /// When set, tapping the already-active pill segment runs this (used by the Stage 1 song list).
     var onActiveTap: (() -> Void)?
+    /// Song shown to the right of the back button (Stage 2).
+    var backInfo: (title: String, artist: String)?
+    /// Pinned call to action; the heart button beside it opens About. Without it the full support row shows.
+    var bottomCTA: AnyView?
     @ViewBuilder let content: Content
 
     var body: some View {
@@ -17,24 +21,51 @@ struct B2NDScreen<Content: View>: View {
             VStack(spacing: 12) {
                 header
                 StagePill(active: stage, reached: model.reachedStage, onActiveTap: onActiveTap) { model.go(toStage: $0) }
-                if let backTo { backButton(to: backTo) }
+                if let backTo { backRow(to: backTo) }
                 content
             }
             .padding(.horizontal, 16)
         }
         .toolbar(.hidden, for: .navigationBar)
         .onAppear { model.reachedStage = max(model.reachedStage, stage) }
-        .safeAreaInset(edge: .bottom, spacing: 0) { SupportBar().padding(.horizontal, 16).padding(.bottom, 4) }
+        .safeAreaInset(edge: .bottom, spacing: 0) {
+            Group {
+                if let bottomCTA {
+                    HStack(spacing: 10) {
+                        bottomCTA.environment(\.b2ndButtonMetrics, .bar)
+                        HeartButton()
+                    }
+                } else {
+                    SupportBar()
+                }
+            }
+            .padding(.horizontal, 16).padding(.top, 6).padding(.bottom, 4)
+        }
     }
 
-    private func backButton(to target: Int) -> some View {
-        Button { model.go(toStage: target) } label: {
-            PixelLabel(L("stage.pill.\(target)"), icon: .back)
-                .font(.body.weight(.semibold))
-                .frame(minHeight: 44)
-                .contentShape(Rectangle())
+    private func backRow(to target: Int) -> some View {
+        HStack(spacing: 10) {
+            Button { model.go(toStage: target) } label: {
+                PixelLabel(L("stage.pill.\(target)"), icon: .back)
+                    .font(.body.weight(.semibold))
+                    .lineLimit(1)
+                    .fixedSize()
+                    .frame(minHeight: 44)
+                    .contentShape(Rectangle())
+            }
+            if let backInfo {
+                VStack(alignment: .leading, spacing: 0) {
+                    Text(backInfo.title).font(.headline).lineLimit(1).truncationMode(.middle)
+                    if !backInfo.artist.isEmpty {
+                        Text(backInfo.artist).font(.caption).foregroundStyle(.secondary)
+                            .lineLimit(1).truncationMode(.middle)
+                    }
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+            } else {
+                Spacer(minLength: 0)
+            }
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
     }
 
     /// Wordmark and badge share one row; only accessibility sizes stack them.

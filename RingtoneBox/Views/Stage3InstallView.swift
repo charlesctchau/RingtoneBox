@@ -12,28 +12,18 @@ struct Stage3InstallView: View {
     }
 
     private func content(_ tone: ExportedTone) -> some View {
-        B2NDScreen(stage: 3, backTo: 2) {
+        B2NDScreen(stage: 3, backTo: 2, bottomCTA: AnyView(cta(tone))) {
             ScrollView {
                 VStack(spacing: 16) {
                     if tone.mode == .alert && !model.alertWarningAcknowledged {
                         VStack(spacing: 14) {
                             PixelLabel(L("install.alertWarning"), icon: .warning)
                                 .foregroundStyle(Palette.orangeDeep)
-                            Button { model.alertWarningAcknowledged = true } label: {
-                                PixelLabel(L("install.alertAck"), icon: .warning)
-                            }
-                            .buttonStyle(.b2ndPrimary)
                         }
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .glassCard()
                     } else {
                         nameCard(tone)
-                        Button {
-                            model.share(anchor: anchor)
-                        } label: {
-                            PixelLabel(L("install.set"), icon: .bell).background(ShareAnchorView(anchor: anchor))
-                        }
-                        .buttonStyle(.b2ndPrimary)
                         Text(L("install.returnHint")).font(.footnote.weight(.semibold))
                             .multilineTextAlignment(.center)
                         Text(L("install.hint")).font(.footnote).foregroundStyle(.secondary)
@@ -47,6 +37,22 @@ struct Stage3InstallView: View {
                 .padding(.vertical, 4)
             }
             .scrollIndicators(.hidden)
+        }
+    }
+
+    @ViewBuilder private func cta(_ tone: ExportedTone) -> some View {
+        if tone.mode == .alert && !model.alertWarningAcknowledged {
+            Button { model.alertWarningAcknowledged = true } label: {
+                PixelLabel(L("install.alertAck"), icon: .warning)
+            }
+            .buttonStyle(.b2ndPrimary)
+        } else {
+            Button {
+                model.share(anchor: anchor)
+            } label: {
+                PixelLabel(L("install.set"), icon: .bell).background(ShareAnchorView(anchor: anchor))
+            }
+            .buttonStyle(.b2ndPrimary)
         }
     }
 

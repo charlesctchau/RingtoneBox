@@ -12,56 +12,52 @@ struct Stage2MomentView: View {
 
     private func content(_ moment: MomentModel) -> some View {
         @Bindable var moment = moment
-        return B2NDScreen(stage: 2, backTo: 1) {
+        let cta = Button {
+            moment.preview.stop()
+            model.path.append(.nameCheck)
+        } label: {
+            PixelLabel(L("stage2.make"), icon: .bell)
+        }
+        .buttonStyle(.b2ndExport)
+        return B2NDScreen(stage: 2, backTo: 1,
+                          backInfo: (moment.source.title, moment.source.artist),
+                          bottomCTA: AnyView(cta)) {
             ScrollView {
-                VStack(spacing: 16) {
-                    VStack(spacing: 2) {
-                        Text(moment.source.title).font(.title3.bold()).multilineTextAlignment(.center)
-                        if !moment.source.artist.isEmpty {
-                            Text(moment.source.artist).foregroundStyle(.secondary)
-                        }
-                    }
-                    .frame(maxWidth: .infinity)
-
+                VStack(spacing: 10) {
                     Picker(L("stage2.mode"), selection: $moment.mode) {
                         Text(L("stage2.mode.ringtone")).tag(ToneMode.ringtone)
                         Text(L("stage2.mode.alert")).tag(ToneMode.alert)
                     }
                     .pickerStyle(.segmented)
-                    .glassCard(padding: 12)
+                    .frame(height: 36)
 
                     waveformCard(moment)
 
-                    Text(L("stage2.silentHint")).font(.footnote).foregroundStyle(.secondary)
-                        .multilineTextAlignment(.center)
-
+                    Text(L("stage2.silentHint")).font(.caption2).foregroundStyle(.secondary)
+                        .lineLimit(1).truncationMode(.tail)
+                        .accessibilityLabel(L("stage2.silentHint"))
                 }
                 .padding(.vertical, 4)
             }
             .scrollIndicators(.hidden)
-            .safeAreaInset(edge: .bottom, spacing: 0) {
-                Button {
-                    moment.preview.stop()
-                    model.path.append(.nameCheck)
-                } label: {
-                    PixelLabel(L("stage2.make"), icon: .bell)
-                }
-                .buttonStyle(.b2ndExport)
-                .padding(.vertical, 8)
-            }
         }
         .onDisappear { moment.preview.stop() }
         .sheet(isPresented: $showAdvanced) { AdvancedSheet(moment: moment) }
     }
 
     private func waveformCard(_ moment: MomentModel) -> some View {
-        VStack(spacing: 14) {
-            HStack {
+        VStack(spacing: 8) {
+            HStack(spacing: 8) {
                 Text(L("stage2.range", TimeFormat.clock(moment.start), TimeFormat.clock(moment.start + moment.length)))
                     .font(.headline.monospacedDigit())
-                Spacer(minLength: 8)
+                    .lineLimit(1).minimumScaleFactor(0.7)
+                Text(L("stage2.selected", TimeFormat.seconds(moment.length)))
+                    .font(.caption).foregroundStyle(.secondary)
+                    .lineLimit(1).minimumScaleFactor(0.7)
+                Spacer(minLength: 4)
                 Button { moment.undo() } label: { PixelLabel(L("stage2.undo"), icon: .back, size: 18) }
                     .font(.footnote.weight(.semibold))
+                    .frame(minHeight: 32)
                     .disabled(!moment.canUndo)
             }
 
@@ -69,37 +65,56 @@ struct Stage2MomentView: View {
                                windowLength: moment.length, start: moment.start,
                                onMove: { moment.setStart($0) },
                                onDragBegan: { moment.dragBegan() },
-                               onDragEnded: { moment.dragEnded() })
+                               onDragEnded: { moment.dragEnded() },
+                               height: 72)
 
             nudgeRow(moment)
+            transportRow(moment)
 
-            Text(L("stage2.selected", TimeFormat.seconds(moment.length)))
-                .font(.subheadline).foregroundStyle(.secondary)
-
-            // Single-state play/pause: the label always names the current state.
-            Button {
-                moment.togglePlayback()
-            } label: {
-                HStack(spacing: 14) {
-                    PixelIconView(icon: moment.preview.isPlaying ? .pause : .play, size: 40)
-                        .frame(width: 80, height: 80)
-                        .background(Palette.exportStart, in: Circle())
-                    Text(moment.preview.isPlaying ? L("stage2.pause") : L("stage2.play"))
-                        .font(.title2.bold())
-                        .foregroundStyle(Color.primary)
-                }
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .contentShape(Rectangle())
-            }
-            .buttonStyle(.plain)
-
-            sectionRow(moment)
-
-            Button { showAdvanced = true } label: { PixelLabel(L("stage2.advanced"), icon: .sliders, size: 20) }
-                .font(.subheadline)
-                .frame(minHeight: 44)
+            Button { showAdvanced = true } label: { PixelLabel(L("stage2.advanced"), icon: .sliders, size: 18) }
+                .font(.footnote)
+                .frame(minHeight: 28)
         }
-        .glassCard()
+        .glassCard(padding: 12, cornerRadius: 24)
+    }
+
+    /// Previous / play / next in one row, with the suggestion counter under the play button.
+    private func transportRow(_ moment: MomentModel) -> some View {
+        HStack(alignment: .top, spacing: 8) {
+            Button { moment.previousSection() } label: {
+                PixelLabel(L("stage2.prevSection"), icon: .prev, size: 18).font(.subheadline.bold())
+            }
+            .buttonStyle(.b2ndSecondary)
+            .environment(\.b2ndButtonMetrics, .transport)
+            .frame(maxWidth: .infinity)
+            .padding(.top, 4)
+
+            VStack(spacing: 2) {
+                Button { moment.togglePlayback() } label: {
+                    PixelIconView(icon: moment.preview.isPlaying ? .pause : .play, size: 32)
+                        .frame(width: 64, height: 64)
+                        .background(Palette.exportStart, in: Circle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(moment.preview.isPlaying ? L("stage2.pause") : L("stage2.play"))
+                if let label = moment.candidateLabel {
+                    Text(L("stage2.candidate", label)).font(.caption2).foregroundStyle(.secondary)
+                        .lineLimit(1).fixedSize()
+                }
+            }
+
+            Button { moment.nextSection() } label: {
+                HStack(spacing: 6) {
+                    Text(L("stage2.nextSection"))
+                    PixelIconView(icon: .next, size: 18)
+                }
+                .font(.subheadline.bold())
+            }
+            .buttonStyle(.b2ndSecondary)
+            .environment(\.b2ndButtonMetrics, .transport)
+            .frame(maxWidth: .infinity)
+            .padding(.top, 4)
+        }
     }
 
     private func nudgeLabel(_ delta: Double) -> String {
@@ -118,24 +133,6 @@ struct Stage2MomentView: View {
                             step: { moment.nudge(by: delta, restart: false) },
                             finish: { moment.restartIfPlaying() })
             }
-        }
-    }
-
-    private func sectionRow(_ moment: MomentModel) -> some View {
-        HStack(spacing: 6) {
-            Button { moment.previousSection() } label: {
-                PixelLabel(L("stage2.prevSection"), icon: .prev, size: 18)
-            }
-            .buttonStyle(.b2ndCompact)
-            PixelLabel(L("stage2.candidate", moment.candidateLabel), icon: .sparkle, size: 16)
-                .font(.caption.weight(.semibold))
-                .multilineTextAlignment(.center)
-                .frame(maxWidth: .infinity)
-                .layoutPriority(1)
-            Button { moment.nextSection() } label: {
-                HStack(spacing: 8) { Text(L("stage2.nextSection")); PixelIconView(icon: .next, size: 18) }
-            }
-            .buttonStyle(.b2ndCompact)
         }
     }
 }
@@ -157,7 +154,7 @@ private struct NudgeButton: View {
             Text(label).font(.footnote.weight(.bold).monospacedDigit()).lineLimit(1).minimumScaleFactor(0.7)
             if trailingIcon { PixelIconView(icon: icon, size: 16) }
         }
-        .frame(maxWidth: .infinity, minHeight: 44)
+        .frame(maxWidth: .infinity, minHeight: 40)
         .background(.thinMaterial, in: Capsule())
         .overlay(Capsule().strokeBorder(Color.primary.opacity(0.15), lineWidth: 1))
         .opacity(holdTask == nil ? 1 : 0.7)

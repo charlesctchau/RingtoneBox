@@ -9,6 +9,7 @@ struct WaveformWindowView: View {
     let onMove: (Double) -> Void
     let onDragBegan: () -> Void
     let onDragEnded: () -> Void
+    var height: CGFloat = 72
 
     @State private var isDragging = false
     @State private var grabOffset: CGFloat = 0
@@ -52,7 +53,7 @@ struct WaveformWindowView: View {
                 Capsule()
                     .fill(Color.white)
                     .overlay(Capsule().strokeBorder(Palette.orangeDeep.opacity(0.6), lineWidth: 1))
-                    .frame(width: 12, height: 40)
+                    .frame(width: 12, height: max(24, height * 0.6))
                     .shadow(color: .black.opacity(0.2), radius: 3, y: 1)
                     .position(x: centerX, y: height / 2)
                 Color.clear
@@ -82,7 +83,7 @@ struct WaveformWindowView: View {
                     }
             )
         }
-        .frame(height: 140)
+        .frame(height: max(height, 44))
         .accessibilityElement()
         .accessibilityLabel(L("wave.a11y"))
         .accessibilityValue(L("wave.range", TimeFormat.clock(start), TimeFormat.clock(start + windowLength)))
