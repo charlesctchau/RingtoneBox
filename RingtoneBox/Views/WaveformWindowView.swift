@@ -26,32 +26,34 @@ struct WaveformWindowView: View {
             let centerX = windowX + windowWidth / 2
 
             ZStack(alignment: .topLeading) {
+                RoundedRectangle(cornerRadius: 10)
+                    .fill(Palette.orange)
+                    .overlay(RoundedRectangle(cornerRadius: 10).strokeBorder(Palette.orangeDeep, lineWidth: 2))
+                    .frame(width: max(windowWidth, 4), height: height)
+                    .offset(x: windowX)
+
                 Canvas { context, size in
                     let count = max(bins.count, 1)
                     let barWidth = size.width / CGFloat(count)
                     for i in 0..<count {
                         let value = bins.indices.contains(i) ? CGFloat(bins[i]) : 0
-                        let barHeight = max(2, value * size.height)
+                        let barHeight = max(2, value * size.height * 0.85)
                         let x = CGFloat(i) * barWidth
                         let mid = x + barWidth / 2
                         let inside = mid >= windowX && mid <= windowX + windowWidth
-                        let rect = CGRect(x: x + barWidth * 0.15, y: (size.height - barHeight) / 2,
-                                          width: barWidth * 0.7, height: barHeight)
+                        let rect = CGRect(x: x + barWidth * 0.2, y: (size.height - barHeight) / 2,
+                                          width: barWidth * 0.6, height: barHeight)
                         context.fill(Path(roundedRect: rect, cornerRadius: barWidth * 0.3),
-                                     with: .color(inside ? Color.accentColor : Color.secondary.opacity(0.45)))
+                                     with: .color(inside ? Color.white : Palette.barPink))
                     }
                 }
 
-                RoundedRectangle(cornerRadius: 6)
-                    .stroke(Color.accentColor, lineWidth: 2)
-                    .background(Color.accentColor.opacity(0.12), in: RoundedRectangle(cornerRadius: 6))
-                    .frame(width: max(windowWidth, 3), height: height)
-                    .offset(x: windowX)
-
                 // Centre grip; the invisible hit area is at least 44pt wide.
                 Capsule()
-                    .fill(Color.accentColor)
-                    .frame(width: 6, height: 36)
+                    .fill(Color.white)
+                    .overlay(Capsule().strokeBorder(Palette.orangeDeep.opacity(0.6), lineWidth: 1))
+                    .frame(width: 12, height: 40)
+                    .shadow(color: .black.opacity(0.2), radius: 3, y: 1)
                     .position(x: centerX, y: height / 2)
                 Color.clear
                     .frame(width: hitWidth, height: height)

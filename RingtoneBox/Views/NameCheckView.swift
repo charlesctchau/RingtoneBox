@@ -17,33 +17,42 @@ struct NameCheckView: View {
     }
 
     var body: some View {
-        Form {
-            Section {
-                TextField(L("name.field"), text: $name)
-                    .autocorrectionDisabled()
-                if renamed {
-                    Text(L("name.collision", resolved)).font(.footnote).foregroundStyle(.orange)
-                }
-            } footer: {
-                Text(L("name.hint"))
-            }
-            Section {
-                Button {
-                    Task { await makeTone() }
-                } label: {
-                    HStack {
-                        Text(L("name.make"))
-                        if isExporting { Spacer(); ProgressView() }
+        B2NDScreen(stage: 2) {
+            ScrollView {
+                VStack(spacing: 16) {
+                    VStack(alignment: .leading, spacing: 10) {
+                        Text(L("name.title")).font(.headline)
+                        TextField(L("name.field"), text: $name)
+                            .autocorrectionDisabled()
+                            .padding(12)
+                            .background(Color.primary.opacity(0.06), in: RoundedRectangle(cornerRadius: 14))
+                        if renamed {
+                            Text(L("name.collision", resolved)).font(.footnote).foregroundStyle(Palette.orangeDeep)
+                        }
+                        Text(L("name.hint")).font(.footnote).foregroundStyle(.secondary)
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .glassCard()
+
+                    Button {
+                        Task { await makeTone() }
+                    } label: {
+                        HStack {
+                            Text(L("name.make"))
+                            if isExporting { ProgressView() }
+                        }
+                    }
+                    .buttonStyle(.b2ndExport)
+                    .disabled(resolved.isEmpty || isExporting)
+
+                    if failed {
+                        Text(L("name.failed")).foregroundStyle(.red)
                     }
                 }
-                .disabled(resolved.isEmpty || isExporting)
+                .padding(.vertical, 4)
             }
-            if failed {
-                Section { Text(L("name.failed")).foregroundStyle(.red) }
-            }
+            .scrollIndicators(.hidden)
         }
-        .navigationTitle(L("name.title"))
-        .navigationBarTitleDisplayMode(.inline)
         .onAppear {
             if name.isEmpty, let moment = model.moment {
                 name = ToneNameRegistry.defaultName(title: moment.source.title, mode: moment.mode)
