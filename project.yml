@@ -1,6 +1,7 @@
 name: RingtoneBoxSpike
 options:
   bundleIdPrefix: com.ctchau
+  developmentLanguage: zh-Hant
 targets:
   RingtoneBoxSpike:
     type: application
