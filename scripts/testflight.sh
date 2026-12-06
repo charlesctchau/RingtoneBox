@@ -12,8 +12,18 @@ cd "$(dirname "$0")/.."
 : "${DEVELOPMENT_TEAM:?}" "${ASC_KEY_ID:?}" "${ASC_ISSUER_ID:?}" "${ASC_KEY_PATH:?}"
 export DEVELOPMENT_TEAM
 
-# Codesign over SSH needs the login keychain unlocked
-security unlock-keychain ~/Library/Keychains/login.keychain-db
+# Codesign over SSH needs the login keychain unlocked.
+# Skip the prompt when it is already unlocked so non-interactive runs do not hang.
+KEYCHAIN=~/Library/Keychains/login.keychain-db
+if ! security show-keychain-info "$KEYCHAIN" >/dev/null 2>&1; then
+  if [[ -t 0 ]]; then
+    security unlock-keychain "$KEYCHAIN"
+  else
+    echo "Login keychain is locked and no terminal is attached."
+    echo "Run: security unlock-keychain $KEYCHAIN   then rerun this script."
+    exit 1
+  fi
+fi
 
 # Use a timestamp build number so every upload is unique
 BUILD_NUMBER=$(date +%Y%m%d%H%M)
