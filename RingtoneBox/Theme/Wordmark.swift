@@ -14,7 +14,7 @@ struct Wordmark: View {
             }
         }
         .lineLimit(1)
-        .minimumScaleFactor(0.6)
+        .minimumScaleFactor(0.5)
         .accessibilityAddTraits(.isHeader)
     }
 }

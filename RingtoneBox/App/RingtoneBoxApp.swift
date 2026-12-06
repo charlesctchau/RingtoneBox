@@ -9,6 +9,7 @@ struct RingtoneBoxApp: App {
     var body: some Scene {
         WindowGroup {
             RootView()
+                .preferredColorScheme(.light)
                 .environment(model)
                 .environment(scanner)
                 .onOpenURL { url in
@@ -44,6 +45,7 @@ struct RootView: View {
             }
         }
         .tint(Palette.orange)
+        .foregroundStyle(Palette.ink)
         .alert(L("error.title"), isPresented: Binding(get: { model.errorMessage != nil },
                                                       set: { if !$0 { model.errorMessage = nil } })) {
             Button(L("common.ok"), role: .cancel) {}
@@ -53,5 +55,17 @@ struct RootView: View {
         .sheet(isPresented: $model.showCheckIn) {
             CheckInView()
         }
+    }
+}
+
+// With the navigation bar hidden, UIKit disables the swipe-back gesture; re-enable it.
+extension UINavigationController: @retroactive UIGestureRecognizerDelegate {
+    override open func viewDidLoad() {
+        super.viewDidLoad()
+        interactivePopGestureRecognizer?.delegate = self
+    }
+
+    public func gestureRecognizerShouldBegin(_ gestureRecognizer: UIGestureRecognizer) -> Bool {
+        viewControllers.count > 1
     }
 }

@@ -1,46 +1,63 @@
 import SwiftUI
 
-/// Shared chrome for every stage: aurora background, header and stage pill.
+/// Shared chrome for every stage: aurora background, header, back button and stage pill.
 struct B2NDScreen<Content: View>: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.dynamicTypeSize) private var typeSize
     let stage: Int
+    /// Stage the back button returns to; nil on the first stage.
+    var backTo: Int?
     @ViewBuilder let content: Content
 
     var body: some View {
         ZStack {
             B2NDBackground()
-            VStack(spacing: 14) {
+            VStack(spacing: 12) {
                 header
-                StagePill(active: stage) { target in
-                    model.path = target == 1 ? [] : [.moment]
-                }
+                StagePill(active: stage, reached: model.reachedStage) { model.go(toStage: $0) }
+                if let backTo { backButton(to: backTo) }
                 content
             }
             .padding(.horizontal, 16)
         }
         .toolbar(.hidden, for: .navigationBar)
+        .onAppear { model.reachedStage = max(model.reachedStage, stage) }
     }
 
-    private var header: some View {
-        ViewThatFits(in: .horizontal) {
-            HStack(alignment: .top) {
-                titleBlock
-                Spacer(minLength: 8)
-                OfflineBadge()
-            }
+    private func backButton(to target: Int) -> some View {
+        Button { model.go(toStage: target) } label: {
+            Label(L("stage.pill.\(target)"), systemImage: "chevron.left")
+                .font(.body.weight(.semibold))
+                .frame(minHeight: 44)
+                .contentShape(Rectangle())
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    /// Wordmark and badge share one row; only accessibility sizes stack them.
+    @ViewBuilder private var header: some View {
+        if typeSize >= .accessibility1 {
             VStack(alignment: .leading, spacing: 8) {
                 titleBlock
                 OfflineBadge()
             }
+            .frame(maxWidth: .infinity, alignment: .leading)
+        } else {
+            HStack(alignment: .top, spacing: 8) {
+                titleBlock
+                Spacer(minLength: 0)
+                OfflineBadge()
+            }
+            .padding(.top, 8)
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(.top, 8)
     }
 
     private var titleBlock: some View {
         VStack(alignment: .leading, spacing: 2) {
             Wordmark()
-            Text(L("app.subtitle")).font(.footnote).foregroundStyle(.secondary)
+            Text(L("app.subtitle")).font(.caption).foregroundStyle(.secondary)
+                .lineLimit(2).fixedSize(horizontal: false, vertical: true)
         }
+        .layoutPriority(1)
     }
 }

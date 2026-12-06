@@ -12,7 +12,7 @@ struct Stage2MomentView: View {
 
     private func content(_ moment: MomentModel) -> some View {
         @Bindable var moment = moment
-        return B2NDScreen(stage: 2) {
+        return B2NDScreen(stage: 2, backTo: 1) {
             ScrollView {
                 VStack(spacing: 16) {
                     VStack(spacing: 2) {

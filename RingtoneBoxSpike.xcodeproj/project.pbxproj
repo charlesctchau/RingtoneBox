@@ -12,6 +12,7 @@
 		1223D00E2D5A1B6ADE07897D /* Wordmark.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06AB52402538B55406751A18 /* Wordmark.swift */; };
 		176692AAB343A74AC2BF9A00 /* WaveformAnalyzer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3C2F0E76E193B69279358DFF /* WaveformAnalyzer.swift */; };
 		25161F5D8DD7E99DE2EAE5D6 /* B2NDScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7B5E4CF521D75BBB86C44104 /* B2NDScreen.swift */; };
+		32F94C7734570B740E492465 /* PixelMascot.swift in Sources */ = {isa = PBXBuildFile; fileRef = D55CCBC65E1738304D543AD3 /* PixelMascot.swift */; };
 		3538BB4ED4BE1EE227F4BEC8 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC8D6A325AA8CBAB7DA447C8 /* Models.swift */; };
 		36D65F973493FE340F10EF7A /* GlassCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5B28C71319BED0AFD61A4033 /* GlassCard.swift */; };
 		379B9A9176BEB6ADF6AA49CE /* ToneComposer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E8FDE1EDE9678D173DBC64D /* ToneComposer.swift */; };
@@ -71,6 +72,7 @@
 		CE91031E5AB0B7D0A4836E39 /* InfoPlist.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = InfoPlist.xcstrings; sourceTree = "<group>"; };
 		CFEE6CB1674451465F5821F3 /* Stage2MomentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Stage2MomentView.swift; sourceTree = "<group>"; };
 		D2186D1EAA48F20CCA1D798C /* ToneNameRegistry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToneNameRegistry.swift; sourceTree = "<group>"; };
+		D55CCBC65E1738304D543AD3 /* PixelMascot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PixelMascot.swift; sourceTree = "<group>"; };
 		E64229FFEC5354F2A8823E4C /* RingtoneBox.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = RingtoneBox.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		F060FBF82C90CE8FCD37B5E2 /* B2NDBackground.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = B2NDBackground.swift; sourceTree = "<group>"; };
 		F2955BE1553380C75EE57BC4 /* LibraryScanner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryScanner.swift; sourceTree = "<group>"; };
@@ -173,6 +175,7 @@
 				F532383F781978400AA85B9B /* ButtonStyles.swift */,
 				5B28C71319BED0AFD61A4033 /* GlassCard.swift */,
 				FB04D6ECD20655235547C96F /* Palette.swift */,
+				D55CCBC65E1738304D543AD3 /* PixelMascot.swift */,
 				C7046514D1C51ADC2F568AFA /* StagePill.swift */,
 				06AB52402538B55406751A18 /* Wordmark.swift */,
 			);
@@ -317,6 +320,7 @@
 				F9A644B95F6256D267D9BF40 /* MomentModel.swift in Sources */,
 				81B4D7DAD6B6EAFF4A7CA488 /* NameCheckView.swift in Sources */,
 				6716E702813923987B60B36B /* Palette.swift in Sources */,
+				32F94C7734570B740E492465 /* PixelMascot.swift in Sources */,
 				C6BA1F94BAEA9BFB03D19E96 /* RingtoneBoxApp.swift in Sources */,
 				814C019348DD115F04938544 /* ShareSheet.swift in Sources */,
 				0F8F60ACD2EA89104722E8F1 /* Stage1PickView.swift in Sources */,

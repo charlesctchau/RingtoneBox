@@ -8,6 +8,8 @@ enum Route: Hashable {
 @MainActor @Observable
 final class AppModel {
     var path: [Route] = []
+    /// Furthest stage reached for the current song; enables forward taps on the stage pill.
+    var reachedStage = 1
     private(set) var moment: MomentModel?
     var exported: ExportedTone?
     var lastMade: LastTone? = LastTone.load()
@@ -31,6 +33,7 @@ final class AppModel {
         moment = MomentModel(source: source)
         exported = nil
         alertWarningAcknowledged = false
+        reachedStage = 1
         path = [.moment]
     }
 
@@ -50,6 +53,15 @@ final class AppModel {
             open(source: try await work())
         } catch {
             errorMessage = L("error.load")
+        }
+    }
+
+    /// Jumps to a stage. Stage 3 lands on Name Check so the tone is always re-exported.
+    func go(toStage stage: Int) {
+        switch stage {
+        case 1: path = []
+        case 2: path = [.moment]
+        default: path = [.moment, .nameCheck]
         }
     }
 
@@ -73,6 +85,7 @@ final class AppModel {
         showCheckIn = false
         moment?.cancel()
         moment = nil
+        reachedStage = 1
         path = []
     }
 
@@ -106,7 +119,7 @@ final class AppModel {
         awaitingCheckIn = false
         Task {
             // Let the share sheet finish dismissing before presenting a sheet.
-            try? await Task.sleep(for: .milliseconds(500))
+            try? await Task.sleep(for: .milliseconds(250))
             if exported != nil { showCheckIn = true }
         }
     }

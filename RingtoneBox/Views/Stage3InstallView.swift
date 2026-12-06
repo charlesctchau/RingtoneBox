@@ -12,7 +12,7 @@ struct Stage3InstallView: View {
     }
 
     private func content(_ tone: ExportedTone) -> some View {
-        B2NDScreen(stage: 3) {
+        B2NDScreen(stage: 3, backTo: 2) {
             ScrollView {
                 VStack(spacing: 16) {
                     if tone.mode == .alert && !model.alertWarningAcknowledged {
@@ -32,6 +32,8 @@ struct Stage3InstallView: View {
                             Text(L("install.set")).background(ShareAnchorView(anchor: anchor))
                         }
                         .buttonStyle(.b2ndPrimary)
+                        Text(L("install.returnHint")).font(.footnote.weight(.semibold))
+                            .multilineTextAlignment(.center)
                         Text(L("install.hint")).font(.footnote).foregroundStyle(.secondary)
                             .multilineTextAlignment(.center)
                         Button(L("install.alreadyDone")) { model.showCheckIn = true }

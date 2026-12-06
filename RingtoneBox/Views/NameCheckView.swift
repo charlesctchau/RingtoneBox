@@ -6,6 +6,9 @@ struct NameCheckView: View {
     @State private var name = ""
     @State private var isExporting = false
     @State private var failed = false
+    /// Last name the app substituted; the notice shows only while the field still holds it.
+    @State private var renamedTo: String?
+    @FocusState private var fieldFocused: Bool
 
     private var resolved: String {
         let clean = ToneNameRegistry.sanitize(name)
@@ -17,17 +20,20 @@ struct NameCheckView: View {
     }
 
     var body: some View {
-        B2NDScreen(stage: 2) {
+        B2NDScreen(stage: 3, backTo: 2) {
             ScrollView {
                 VStack(spacing: 16) {
                     VStack(alignment: .leading, spacing: 10) {
                         Text(L("name.title")).font(.headline)
                         TextField(L("name.field"), text: $name)
                             .autocorrectionDisabled()
+                            .focused($fieldFocused)
+                            .onSubmit { applyResolvedName() }
+                            .onChange(of: fieldFocused) { _, focused in if !focused { applyResolvedName() } }
                             .padding(12)
                             .background(Color.primary.opacity(0.06), in: RoundedRectangle(cornerRadius: 14))
-                        if renamed {
-                            Text(L("name.collision", resolved)).font(.footnote).foregroundStyle(Palette.orangeDeep)
+                        if renamed || renamedTo == name {
+                            Text(L("name.collision", renamed ? resolved : name)).font(.footnote).foregroundStyle(Palette.orangeDeep)
                         }
                         Text(L("name.hint")).font(.footnote).foregroundStyle(.secondary)
                     }
@@ -55,14 +61,24 @@ struct NameCheckView: View {
         }
         .onAppear {
             if name.isEmpty, let moment = model.moment {
-                name = ToneNameRegistry.defaultName(title: moment.source.title, mode: moment.mode)
+                let base = ToneNameRegistry.defaultName(title: moment.source.title, mode: moment.mode)
+                name = ToneNameRegistry.uniqueName(base)
+                renamedTo = name != base ? name : nil
             }
         }
+    }
+
+    /// Writes the collision-free name back into the field so it matches what gets exported.
+    private func applyResolvedName() {
+        guard !resolved.isEmpty, resolved != name else { return }
+        name = resolved
+        renamedTo = resolved
     }
 
     private func makeTone() async {
         guard let moment = model.moment, !resolved.isEmpty else { return }
         let finalName = resolved
+        if finalName != name { renamedTo = finalName }
         name = finalName
         isExporting = true
         failed = false

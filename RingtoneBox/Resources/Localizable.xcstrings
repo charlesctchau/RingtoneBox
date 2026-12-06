@@ -699,6 +699,23 @@
         }
       }
     },
+    "install.returnHint": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "設定完成後，點螢幕左上角「◀ RingtoneBox」即可返回"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "When done, tap ◀ RingtoneBox at the top-left to come back"
+          }
+        }
+      }
+    },
     "install.set": {
       "extractionState": "manual",
       "localizations": {
@@ -1005,6 +1022,23 @@
         }
       }
     },
+    "stage1.findHint": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "找不到歌曲？只有已下載到本機、且非 Apple Music 串流的歌曲會出現。請先在「音樂」App 下載你購買或匯入的歌曲。"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Can't find a song? Only songs downloaded to this device that are not Apple Music streams appear here. Download the songs you bought or imported in the Music app first."
+          }
+        }
+      }
+    },
     "stage1.formats": {
       "extractionState": "manual",
       "localizations": {
@@ -1103,6 +1137,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "%2$lld of your %1$lld songs can be used"
+          }
+        }
+      }
+    },
+    "stage1.noResults": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "沒有符合的歌曲"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No matching songs"
           }
         }
       }

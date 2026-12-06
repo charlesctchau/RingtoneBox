@@ -5,6 +5,8 @@ struct StagePill: View {
     @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
     @Environment(\.colorSchemeContrast) private var contrast
     let active: Int
+    /// Furthest stage reached in this session.
+    let reached: Int
     let onSelect: (Int) -> Void
 
     var body: some View {
@@ -30,14 +32,15 @@ struct StagePill: View {
                 .font(.subheadline.weight(isActive ? .bold : .regular))
                 .lineLimit(1)
                 .fixedSize(horizontal: true, vertical: false)
-                .foregroundStyle(isActive ? Palette.ink : Color.secondary)
+                .foregroundStyle(isActive ? Palette.ink : Color.primary.opacity(stage <= max(active, reached) ? 0.8 : 0.45))
                 .padding(.vertical, 10).padding(.horizontal, 14)
                 .frame(maxWidth: .infinity, minHeight: 44)
                 .background(isActive ? Color.white : Color.clear, in: Capsule())
-            if stage < active {
+            if stage != active && stage <= max(active, reached) {
                 Button { onSelect(stage) } label: { label }.buttonStyle(.plain)
             } else {
                 label.accessibilityAddTraits(isActive ? .isSelected : [])
+                    .accessibilityHidden(false)
             }
         }
     }
