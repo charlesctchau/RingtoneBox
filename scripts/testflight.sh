@@ -17,7 +17,8 @@ security unlock-keychain ~/Library/Keychains/login.keychain-db
 
 # Use a timestamp build number so every upload is unique
 BUILD_NUMBER=$(date +%Y%m%d%H%M)
-BUILD_DIR=build
+SCHEME="${SCHEME:-RingtoneBoxSpike}"
+BUILD_DIR="build/$SCHEME"
 rm -rf "$BUILD_DIR"
 
 xcodegen
@@ -29,9 +30,9 @@ AUTH=(-allowProvisioningUpdates
 
 xcodebuild archive \
   -project RingtoneBoxSpike.xcodeproj \
-  -scheme RingtoneBoxSpike \
+  -scheme "$SCHEME" \
   -destination 'generic/platform=iOS' \
-  -archivePath "$BUILD_DIR/RingtoneBoxSpike.xcarchive" \
+  -archivePath "$BUILD_DIR/$SCHEME.xcarchive" \
   CURRENT_PROJECT_VERSION="$BUILD_NUMBER" \
   DEVELOPMENT_TEAM="$DEVELOPMENT_TEAM" \
   "${AUTH[@]}"
@@ -51,9 +52,9 @@ cat > "$BUILD_DIR/ExportOptions.plist" <<PLIST
 PLIST
 
 xcodebuild -exportArchive \
-  -archivePath "$BUILD_DIR/RingtoneBoxSpike.xcarchive" \
+  -archivePath "$BUILD_DIR/$SCHEME.xcarchive" \
   -exportOptionsPlist "$BUILD_DIR/ExportOptions.plist" \
   -exportPath "$BUILD_DIR/export" \
   "${AUTH[@]}"
 
-echo "Uploaded build $BUILD_NUMBER. Check App Store Connect > TestFlight in ~10-20 min."
+echo "Uploaded $SCHEME build $BUILD_NUMBER. Check App Store Connect > TestFlight in ~10-20 min."
