@@ -15,12 +15,16 @@ struct Stage1PickView: View {
     @State private var shareAnchor = ShareAnchor()
 
     var body: some View {
-        List {
-            if showLibrary { librarySections } else { entrySections }
+        B2NDScreen(stage: 1) {
+            ScrollView {
+                VStack(spacing: 16) {
+                    if showLibrary { librarySections } else { heroCard }
+                }
+                .padding(.vertical, 4)
+            }
+            .scrollIndicators(.hidden)
+            .safeAreaInset(edge: .bottom) { lastMadeFooter }
         }
-        .navigationTitle(L("app.title"))
-        .navigationBarTitleDisplayMode(.inline)
-        .safeAreaInset(edge: .bottom) { lastMadeFooter }
         .fileImporter(isPresented: $showImporter, allowedContentTypes: [.audio]) { result in
             if case .success(let url) = result { Task { await model.openFile(url: url) } }
         }
@@ -32,66 +36,82 @@ struct Stage1PickView: View {
 
     // MARK: Entry
 
-    @ViewBuilder private var entrySections: some View {
-        Section {
-            Text(L("stage1.intro")).foregroundStyle(.secondary)
-        }
-        Section {
+    private var heroCard: some View {
+        VStack(spacing: 16) {
+            Image("MascotHero")
+                .resizable().scaledToFit()
+                .frame(height: 180)
+                .accessibilityHidden(true)
+            Text(L("stage1.hero"))
+                .font(.title.bold())
+                .multilineTextAlignment(.center)
             Button {
                 showLibrary = true
                 Task { await scanner.requestAccessAndScan() }
             } label: {
                 Label(L("stage1.pickLibrary"), systemImage: "music.note.list")
             }
+            .buttonStyle(.b2ndPrimary)
             filesButton
+            Text(L("stage1.formats"))
+                .font(.footnote).foregroundStyle(.secondary)
+                .multilineTextAlignment(.center)
         }
+        .frame(maxWidth: .infinity)
+        .glassCard()
     }
 
     private var filesButton: some View {
         Button { showImporter = true } label: {
             Label(L("stage1.importFiles"), systemImage: "folder")
         }
+        .buttonStyle(.b2ndSecondary)
     }
 
     // MARK: Library
 
     @ViewBuilder private var librarySections: some View {
         if scanner.access == .denied {
-            Section {
+            messageCard {
                 Text(L("stage1.denied.message"))
                 Button(L("stage1.denied.openSettings")) {
                     if let url = URL(string: UIApplication.openSettingsURLString) {
                         UIApplication.shared.open(url)
                     }
                 }
+                .buttonStyle(.b2ndPrimary)
                 filesButton
             }
         } else if scanner.isScanning || !scanner.hasScanned {
-            Section { HStack { ProgressView(); Text(L("stage1.loading")).padding(.leading, 8) } }
+            messageCard {
+                HStack { ProgressView(); Text(L("stage1.loading")).padding(.leading, 8) }
+            }
         } else {
             switch scanner.state {
             case .empty:
-                Section {
-                    Text(L("stage1.empty"))
-                    filesButton
-                }
+                messageCard { Text(L("stage1.empty")); filesButton }
             case .noneUsableInCloud:
-                Section {
-                    Text(L("stage1.cloud", scanner.cloudCount))
-                    filesButton
-                }
+                messageCard { Text(L("stage1.cloud", scanner.cloudCount)); filesButton }
             case .allProtected:
-                Section {
-                    Text(L("stage1.protected"))
-                    filesButton
-                }
+                messageCard { Text(L("stage1.protected")); filesButton }
             case .mixed:
                 mixedSections
             }
         }
-        Section {
-            Button(L("stage1.back")) { showLibrary = false }
+        Button(L("stage1.back")) { showLibrary = false }
+            .buttonStyle(.b2ndSecondary)
+    }
+
+    /// Empty-state card with the small mascot.
+    private func messageCard<Content: View>(@ViewBuilder _ content: () -> Content) -> some View {
+        VStack(spacing: 14) {
+            Image("MascotHero").resizable().scaledToFit().frame(height: 80)
+                .accessibilityHidden(true)
+            content()
         }
+        .multilineTextAlignment(.center)
+        .frame(maxWidth: .infinity)
+        .glassCard()
     }
 
     private var visibleTracks: [LibraryTrack] {
@@ -107,32 +127,43 @@ struct Stage1PickView: View {
     }
 
     @ViewBuilder private var mixedSections: some View {
-        Section {
-            Text(L("stage1.mixed", scanner.total, scanner.usableCount))
+        VStack(alignment: .leading, spacing: 12) {
+            Text(L("stage1.mixed", scanner.total, scanner.usableCount)).font(.headline)
             Picker(L("stage1.sort"), selection: $sort) {
                 Text(L("stage1.sort.recent")).tag(SortOrder.recent)
                 Text(L("stage1.sort.title")).tag(SortOrder.title)
             }
+            .pickerStyle(.segmented)
             Toggle(L("stage1.usableOnly"), isOn: $usableOnly)
             TextField(L("stage1.search"), text: $query)
                 .textInputAutocapitalization(.never)
                 .autocorrectionDisabled()
+                .padding(12)
+                .background(Color.primary.opacity(0.06), in: RoundedRectangle(cornerRadius: 14))
         }
-        Section {
+        .glassCard()
+
+        LazyVStack(spacing: 0) {
             ForEach(visibleTracks) { track in
                 Button {
                     Task { await model.openLibrary(track: track) }
                 } label: {
-                    VStack(alignment: .leading) {
+                    VStack(alignment: .leading, spacing: 2) {
                         Text(track.title).foregroundStyle(.primary)
                         Text(track.bucket == .usable ? track.artist : L("stage1.unavailable"))
                             .font(.caption).foregroundStyle(.secondary)
                     }
+                    .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                    .padding(.vertical, 6)
+                    .contentShape(Rectangle())
                 }
+                .buttonStyle(.plain)
                 .disabled(track.bucket != .usable)
+                Divider()
             }
         }
-        Section { filesButton }
+        .glassCard(padding: 16)
+        filesButton
     }
 
     // MARK: Footer
@@ -140,18 +171,19 @@ struct Stage1PickView: View {
     @ViewBuilder private var lastMadeFooter: some View {
         if let last = model.lastMade, last.fileURL != nil {
             HStack {
-                Text(L("stage1.lastMade", last.name)).font(.footnote).lineLimit(1)
+                Text(L("stage1.lastMade", last.name)).font(.footnote).lineLimit(2)
                 Spacer()
                 Button {
                     model.reshareLast(anchor: shareAnchor)
                 } label: {
                     Image(systemName: "square.and.arrow.up")
+                        .frame(width: 44, height: 44)
                         .background(ShareAnchorView(anchor: shareAnchor))
                 }
                 .accessibilityLabel(L("stage1.reshare"))
             }
-            .padding(.horizontal).padding(.vertical, 10)
-            .background(.bar)
+            .glassCard(padding: 12)
+            .padding(.bottom, 4)
         }
     }
 }

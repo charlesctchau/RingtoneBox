@@ -121,6 +121,23 @@
         }
       }
     },
+    "app.subtitle": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "100% 離線原生引擎 · 零廣告零追蹤"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "100% offline native engine · No ads, no tracking"
+          }
+        }
+      }
+    },
     "app.title": {
       "extractionState": "manual",
       "localizations": {
@@ -134,6 +151,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "B2ND RingtoneBox"
+          }
+        }
+      }
+    },
+    "badge.offline": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OFFLINE"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OFFLINE"
           }
         }
       }
@@ -835,6 +869,57 @@
         }
       }
     },
+    "stage.pill.1": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1. 選歌"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1. Song"
+          }
+        }
+      }
+    },
+    "stage.pill.2": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "2. 選片段"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "2. Moment"
+          }
+        }
+      }
+    },
+    "stage.pill.3": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3. 安裝"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3. Install"
+          }
+        }
+      }
+    },
     "stage1.back": {
       "extractionState": "manual",
       "localizations": {
@@ -920,6 +1005,40 @@
         }
       }
     },
+    "stage1.formats": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "支援無 DRM 保護之 M4A、MP3、WAV 檔案"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Supports DRM-free M4A, MP3 and WAV files"
+          }
+        }
+      }
+    },
+    "stage1.hero": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "選擇並製作你的鈴聲"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose and make your ringtone"
+          }
+        }
+      }
+    },
     "stage1.importFiles": {
       "extractionState": "manual",
       "localizations": {
@@ -933,23 +1052,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Import from Files or Voice Memos"
-          }
-        }
-      }
-    },
-    "stage1.intro": {
-      "extractionState": "manual",
-      "localizations": {
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "選一首歌，挑出最喜歡的片段，製作成 iPhone 鈴聲。所有處理都在裝置上完成。"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pick a song, choose your favourite moment, and turn it into an iPhone ringtone. Everything happens on your device."
           }
         }
       }
