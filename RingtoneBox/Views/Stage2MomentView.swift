@@ -35,17 +35,20 @@ struct Stage2MomentView: View {
                     Text(L("stage2.silentHint")).font(.footnote).foregroundStyle(.secondary)
                         .multilineTextAlignment(.center)
 
-                    Button {
-                        moment.preview.stop()
-                        model.path.append(.nameCheck)
-                    } label: {
-                        Text(L("stage2.make"))
-                    }
-                    .buttonStyle(.b2ndExport)
                 }
                 .padding(.vertical, 4)
             }
             .scrollIndicators(.hidden)
+            .safeAreaInset(edge: .bottom, spacing: 0) {
+                Button {
+                    moment.preview.stop()
+                    model.path.append(.nameCheck)
+                } label: {
+                    PixelLabel(L("stage2.make"), icon: .bell)
+                }
+                .buttonStyle(.b2ndExport)
+                .padding(.vertical, 8)
+            }
         }
         .onDisappear { moment.preview.stop() }
         .sheet(isPresented: $showAdvanced) { AdvancedSheet(moment: moment) }
@@ -53,14 +56,22 @@ struct Stage2MomentView: View {
 
     private func waveformCard(_ moment: MomentModel) -> some View {
         VStack(spacing: 14) {
-            Text(L("stage2.range", TimeFormat.clock(moment.start), TimeFormat.clock(moment.start + moment.length)))
-                .font(.headline.monospacedDigit())
+            HStack {
+                Text(L("stage2.range", TimeFormat.clock(moment.start), TimeFormat.clock(moment.start + moment.length)))
+                    .font(.headline.monospacedDigit())
+                Spacer(minLength: 8)
+                Button { moment.undo() } label: { PixelLabel(L("stage2.undo"), icon: .back, size: 18) }
+                    .font(.footnote.weight(.semibold))
+                    .disabled(!moment.canUndo)
+            }
 
             WaveformWindowView(bins: moment.bins, duration: moment.duration,
                                windowLength: moment.length, start: moment.start,
                                onMove: { moment.setStart($0) },
                                onDragBegan: { moment.dragBegan() },
                                onDragEnded: { moment.dragEnded() })
+
+            nudgeRow(moment)
 
             Text(L("stage2.selected", TimeFormat.seconds(moment.length)))
                 .font(.subheadline).foregroundStyle(.secondary)
@@ -70,9 +81,7 @@ struct Stage2MomentView: View {
                 moment.togglePlayback()
             } label: {
                 HStack(spacing: 14) {
-                    Image(systemName: moment.preview.isPlaying ? "pause.fill" : "play.fill")
-                        .font(.system(size: 32, weight: .bold))
-                        .foregroundStyle(Palette.ink)
+                    PixelIconView(icon: moment.preview.isPlaying ? .pause : .play, size: 40)
                         .frame(width: 80, height: 80)
                         .background(Palette.exportStart, in: Circle())
                     Text(moment.preview.isPlaying ? L("stage2.pause") : L("stage2.play"))
@@ -84,14 +93,99 @@ struct Stage2MomentView: View {
             }
             .buttonStyle(.plain)
 
-            Button(L("stage2.nextCandidate")) { moment.nextCandidate() }
-                .buttonStyle(.b2ndSecondary)
-                .disabled(!moment.canCycle)
+            sectionRow(moment)
 
-            Button(L("stage2.advanced")) { showAdvanced = true }
+            Button { showAdvanced = true } label: { PixelLabel(L("stage2.advanced"), icon: .sliders, size: 20) }
                 .font(.subheadline)
+                .frame(minHeight: 44)
         }
         .glassCard()
+    }
+
+    private func nudgeLabel(_ delta: Double) -> String {
+        let whole = delta.rounded() == delta
+        return String(format: whole ? "%+.0fs" : "%+.1fs", delta)
+    }
+
+    private func nudgeRow(_ moment: MomentModel) -> some View {
+        let steps = moment.nudgeSteps
+        return HStack(spacing: 6) {
+            ForEach([-steps.large, -steps.small, steps.small, steps.large], id: \.self) { delta in
+                let isLarge = abs(delta) > steps.small
+                let icon: PixelIcon = delta < 0 ? (isLarge ? .doubleBack : .singleBack) : (isLarge ? .doubleForward : .singleForward)
+                NudgeButton(label: nudgeLabel(delta), icon: icon, trailingIcon: delta > 0,
+                            begin: { moment.pushUndo() },
+                            step: { moment.nudge(by: delta, restart: false) },
+                            finish: { moment.restartIfPlaying() })
+            }
+        }
+    }
+
+    private func sectionRow(_ moment: MomentModel) -> some View {
+        HStack(spacing: 6) {
+            Button { moment.previousSection() } label: {
+                PixelLabel(L("stage2.prevSection"), icon: .prev, size: 18)
+            }
+            .buttonStyle(.b2ndCompact)
+            PixelLabel(L("stage2.candidate", moment.candidateLabel), icon: .sparkle, size: 16)
+                .font(.caption.weight(.semibold))
+                .multilineTextAlignment(.center)
+                .frame(maxWidth: .infinity)
+                .layoutPriority(1)
+            Button { moment.nextSection() } label: {
+                HStack(spacing: 8) { Text(L("stage2.nextSection")); PixelIconView(icon: .next, size: 18) }
+            }
+            .buttonStyle(.b2ndCompact)
+        }
+    }
+}
+
+/// Pixel nudge button: one tap moves one step, holding repeats.
+private struct NudgeButton: View {
+    let label: String
+    let icon: PixelIcon
+    let trailingIcon: Bool
+    let begin: () -> Void
+    let step: () -> Void
+    let finish: () -> Void
+    @State private var holdTask: Task<Void, Never>?
+    @State private var repeated = false
+
+    var body: some View {
+        HStack(spacing: 4) {
+            if !trailingIcon { PixelIconView(icon: icon, size: 16) }
+            Text(label).font(.footnote.weight(.bold).monospacedDigit()).lineLimit(1).minimumScaleFactor(0.7)
+            if trailingIcon { PixelIconView(icon: icon, size: 16) }
+        }
+        .frame(maxWidth: .infinity, minHeight: 44)
+        .background(.thinMaterial, in: Capsule())
+        .overlay(Capsule().strokeBorder(Color.primary.opacity(0.15), lineWidth: 1))
+        .opacity(holdTask == nil ? 1 : 0.7)
+        .contentShape(Capsule())
+        .gesture(DragGesture(minimumDistance: 0)
+            .onChanged { _ in
+                guard holdTask == nil else { return }
+                repeated = false
+                begin()
+                holdTask = Task { @MainActor in
+                    try? await Task.sleep(for: .milliseconds(450))
+                    while !Task.isCancelled {
+                        repeated = true
+                        step()
+                        try? await Task.sleep(for: .milliseconds(120))
+                    }
+                }
+            }
+            .onEnded { _ in
+                holdTask?.cancel()
+                holdTask = nil
+                if !repeated { step() }
+                finish()
+            })
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(label)
+        .accessibilityAddTraits(.isButton)
+        .accessibilityAction { begin(); step(); finish() }
     }
 }
 
@@ -105,7 +199,7 @@ private struct AdvancedSheet: View {
                 Section(L("adv.fades")) {
                     slider(L("adv.fadeIn"), value: $moment.fades.fadeIn)
                     slider(L("adv.fadeOut"), value: $moment.fades.fadeOut)
-                    Button(L("adv.reset")) { moment.resetFades() }
+                    Button { moment.resetFades() } label: { PixelLabel(L("adv.reset"), icon: .sliders, size: 18) }
                 }
                 Section(L("adv.nudge")) {
                     HStack {
@@ -125,7 +219,7 @@ private struct AdvancedSheet: View {
             .background { B2NDBackground() }
             .navigationTitle(L("stage2.advanced"))
             .navigationBarTitleDisplayMode(.inline)
-            .toolbar { Button(L("common.done")) { dismiss() } }
+            .toolbar { Button { dismiss() } label: { PixelLabel(L("common.done"), icon: .check, size: 18) } }
         }
         .presentationDetents([.medium])
     }

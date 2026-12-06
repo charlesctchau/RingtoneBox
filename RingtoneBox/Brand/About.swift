@@ -20,6 +20,36 @@ enum AppLinks {
     }
 }
 
+// MARK: - Bottom support row
+
+/// Pinned row that opens the About / Support sheet (same layout as PixelMediaBox).
+struct SupportBar: View {
+    @State private var showSupport = false
+
+    var body: some View {
+        Button { showSupport = true } label: {
+            HStack(spacing: 12) {
+                PixelIconView(icon: .heart, size: 24)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(AppLinks.isOpenSource
+                         ? "Open Source on GitHub • MIT License"
+                         : L("support.bar.title", AppLinks.brand))
+                        .font(.system(.caption, design: .monospaced)).bold()
+                        .lineLimit(1).minimumScaleFactor(0.7)
+                    Text(L("support.bar.sub")).font(.caption2).foregroundStyle(.secondary)
+                }
+                Spacer(minLength: 0)
+                Image(systemName: "chevron.right").font(.caption.bold()).foregroundStyle(.secondary)
+            }
+            .frame(minHeight: 44)
+            .glassCard(padding: 10, cornerRadius: 20)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .sheet(isPresented: $showSupport) { SupportView() }
+    }
+}
+
 // MARK: - Success counter, review prompt and one-time support card
 
 enum SupportPrompt {

@@ -4,10 +4,11 @@ import SwiftUI
 struct B2NDScreen<Content: View>: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dynamicTypeSize) private var typeSize
-    @State private var showAbout = false
     let stage: Int
     /// Stage the back button returns to; nil on the first stage.
     var backTo: Int?
+    /// When set, tapping the already-active pill segment runs this (used by the Stage 1 song list).
+    var onActiveTap: (() -> Void)?
     @ViewBuilder let content: Content
 
     var body: some View {
@@ -15,7 +16,7 @@ struct B2NDScreen<Content: View>: View {
             B2NDBackground()
             VStack(spacing: 12) {
                 header
-                StagePill(active: stage, reached: model.reachedStage) { model.go(toStage: $0) }
+                StagePill(active: stage, reached: model.reachedStage, onActiveTap: onActiveTap) { model.go(toStage: $0) }
                 if let backTo { backButton(to: backTo) }
                 content
             }
@@ -23,12 +24,12 @@ struct B2NDScreen<Content: View>: View {
         }
         .toolbar(.hidden, for: .navigationBar)
         .onAppear { model.reachedStage = max(model.reachedStage, stage) }
-        .sheet(isPresented: $showAbout) { SupportView() }
+        .safeAreaInset(edge: .bottom, spacing: 0) { SupportBar().padding(.horizontal, 16).padding(.bottom, 4) }
     }
 
     private func backButton(to target: Int) -> some View {
         Button { model.go(toStage: target) } label: {
-            Label(L("stage.pill.\(target)"), systemImage: "chevron.left")
+            PixelLabel(L("stage.pill.\(target)"), icon: .back)
                 .font(.body.weight(.semibold))
                 .frame(minHeight: 44)
                 .contentShape(Rectangle())
@@ -41,7 +42,7 @@ struct B2NDScreen<Content: View>: View {
         if typeSize >= .accessibility1 {
             VStack(alignment: .leading, spacing: 8) {
                 titleBlock
-                HStack { OfflineBadge(); aboutButton }
+                OfflineBadge()
             }
             .frame(maxWidth: .infinity, alignment: .leading)
         } else {
@@ -49,20 +50,9 @@ struct B2NDScreen<Content: View>: View {
                 titleBlock
                 Spacer(minLength: 0)
                 OfflineBadge()
-                aboutButton
             }
             .padding(.top, 8)
         }
-    }
-
-    private var aboutButton: some View {
-        Button { showAbout = true } label: {
-            Image(systemName: "info.circle")
-                .font(.title3)
-                .frame(width: 44, height: 44)
-                .contentShape(Rectangle())
-        }
-        .accessibilityLabel(L("about.open"))
     }
 
     private var titleBlock: some View {

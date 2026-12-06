@@ -15,7 +15,8 @@ struct Stage1PickView: View {
     @State private var shareAnchor = ShareAnchor()
 
     var body: some View {
-        B2NDScreen(stage: 1) {
+        B2NDScreen(stage: 1, onActiveTap: showLibrary ? { showLibrary = false } : nil) {
+            if showLibrary { listBackButton }
             if showsSongList { searchField }
             ScrollView {
                 VStack(spacing: 16) {
@@ -52,7 +53,7 @@ struct Stage1PickView: View {
                 showLibrary = true
                 Task { await scanner.requestAccessAndScan() }
             } label: {
-                Label(L("stage1.pickLibrary"), systemImage: "music.note.list")
+                PixelLabel(L("stage1.pickLibrary"), icon: .note)
             }
             .buttonStyle(.b2ndPrimary)
             filesButton
@@ -66,7 +67,7 @@ struct Stage1PickView: View {
 
     private var filesButton: some View {
         Button { showImporter = true } label: {
-            Label(L("stage1.importFiles"), systemImage: "folder")
+            PixelLabel(L("stage1.importFiles"), icon: .folder)
         }
         .buttonStyle(.b2ndSecondary)
     }
@@ -77,11 +78,11 @@ struct Stage1PickView: View {
         if scanner.access == .denied {
             messageCard {
                 Text(L("stage1.denied.message"))
-                Button(L("stage1.denied.openSettings")) {
+                Button {
                     if let url = URL(string: UIApplication.openSettingsURLString) {
                         UIApplication.shared.open(url)
                     }
-                }
+                } label: { PixelLabel(L("stage1.denied.openSettings"), icon: .sliders) }
                 .buttonStyle(.b2ndPrimary)
                 filesButton
             }
@@ -101,8 +102,16 @@ struct Stage1PickView: View {
                 mixedSections
             }
         }
-        Button(L("stage1.back")) { showLibrary = false }
-            .buttonStyle(.b2ndSecondary)
+    }
+
+    private var listBackButton: some View {
+        Button { showLibrary = false } label: {
+            PixelLabel(L("stage1.back"), icon: .back)
+                .font(.body.weight(.semibold))
+                .frame(minHeight: 44)
+                .contentShape(Rectangle())
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
     }
 
     /// Empty-state card with the small mascot.
@@ -207,7 +216,7 @@ struct Stage1PickView: View {
                 Button {
                     model.reshareLast(anchor: shareAnchor)
                 } label: {
-                    Image(systemName: "square.and.arrow.up")
+                    PixelIconView(icon: .share, size: 24)
                         .frame(width: 44, height: 44)
                         .background(ShareAnchorView(anchor: shareAnchor))
                 }

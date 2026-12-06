@@ -28,6 +28,7 @@
 		678544839F330F6C4E364FD9 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 3AB7EF53F8BCC12F4CAB665E /* Assets.xcassets */; };
 		69A2EB003113F801E69BA9FF /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = CE91031E5AB0B7D0A4836E39 /* InfoPlist.xcstrings */; };
 		7350CD258E442E5F02A861E6 /* Stage3InstallView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C3A1193782BBBB60C75072DD /* Stage3InstallView.swift */; };
+		7CDDCF42D80A7C5958C463B9 /* PixelIcons.swift in Sources */ = {isa = PBXBuildFile; fileRef = 037386DF089290E47B46D04A /* PixelIcons.swift */; };
 		7E5D3A8D1E0EBE307ED9EBD2 /* About.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2E6DC30BFEBCB118241DA6EC /* About.swift */; };
 		814C019348DD115F04938544 /* ShareSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = B9AD2D89F1DAE13D179653A8 /* ShareSheet.swift */; };
 		81B4D7DAD6B6EAFF4A7CA488 /* NameCheckView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A8639BB46ACC71774DAE9E5 /* NameCheckView.swift */; };
@@ -46,6 +47,7 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		037386DF089290E47B46D04A /* PixelIcons.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PixelIcons.swift; sourceTree = "<group>"; };
 		06AB52402538B55406751A18 /* Wordmark.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Wordmark.swift; sourceTree = "<group>"; };
 		0EEB70A56E34755FC890DA9C /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		1A8639BB46ACC71774DAE9E5 /* NameCheckView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NameCheckView.swift; sourceTree = "<group>"; };
@@ -91,6 +93,7 @@
 			isa = PBXGroup;
 			children = (
 				2E6DC30BFEBCB118241DA6EC /* About.swift */,
+				037386DF089290E47B46D04A /* PixelIcons.swift */,
 				8FC6B70BEBA542772902B46D /* PixelSprites.swift */,
 				EC5E3CCD3300B9C14C6A107A /* Splash.swift */,
 			);
@@ -338,6 +341,7 @@
 				F9A644B95F6256D267D9BF40 /* MomentModel.swift in Sources */,
 				81B4D7DAD6B6EAFF4A7CA488 /* NameCheckView.swift in Sources */,
 				6716E702813923987B60B36B /* Palette.swift in Sources */,
+				7CDDCF42D80A7C5958C463B9 /* PixelIcons.swift in Sources */,
 				32F94C7734570B740E492465 /* PixelMascot.swift in Sources */,
 				2F313A6D87B687EC9CA2FB6D /* PixelSprites.swift in Sources */,
 				C6BA1F94BAEA9BFB03D19E96 /* RingtoneBoxApp.swift in Sources */,

@@ -40,7 +40,7 @@ struct CheckInView: View {
     private var topBar: some View {
         HStack {
             if step != .choose {
-                Button(L("common.back")) { step = .choose }
+                Button { step = .choose } label: { PixelLabel(L("common.back"), icon: .back, size: 20) }
             }
             Spacer()
             Text(L("checkin.title")).font(.headline)
@@ -69,20 +69,20 @@ struct CheckInView: View {
             }
         }
         Text(L("checkin.question")).font(.headline).frame(maxWidth: .infinity, alignment: .leading)
-        Button(L("checkin.success")) {
+        Button {
             ToneNameRegistry.register(tone.name)
             model.successToken += 1
             step = .success
-        }
+        } label: { PixelLabel(L("checkin.success"), icon: .check) }
         .buttonStyle(.b2ndPrimary)
-        Button(L("checkin.duplicate")) {
+        Button {
             // iOS already has this name, so remember it and prefill the next free suffix.
             ToneNameRegistry.register(tone.name)
             newName = ToneNameRegistry.uniqueName(tone.name)
             step = .duplicate
-        }
+        } label: { PixelLabel(L("checkin.duplicate"), icon: .warning) }
         .buttonStyle(.b2ndSecondary)
-        Button(L("checkin.other")) { step = .other }
+        Button { step = .other } label: { PixelLabel(L("checkin.other"), icon: .question) }
             .buttonStyle(.b2ndSecondary)
     }
 
@@ -102,10 +102,10 @@ struct CheckInView: View {
             Text(L("checkin.contact.title")).font(.headline)
             Text(L("checkin.contact.body"))
         }
-        Button(L("common.done")) {
+        Button {
             dismiss()
             model.finish()
-        }
+        } label: { PixelLabel(L("common.done"), icon: .check) }
         .buttonStyle(.b2ndPrimary)
     }
 
@@ -121,7 +121,7 @@ struct CheckInView: View {
         Button {
             reshareRenamed(tone)
         } label: {
-            Text(L("checkin.dup.reshare")).background(ShareAnchorView(anchor: anchor))
+            PixelLabel(L("checkin.dup.reshare"), icon: .share).background(ShareAnchorView(anchor: anchor))
         }
         .buttonStyle(.b2ndPrimary)
         .disabled(ToneNameRegistry.sanitize(newName).isEmpty)
@@ -136,7 +136,7 @@ struct CheckInView: View {
             UIPasteboard.general.string = summary(tone)
             copiedSummary = true
         } label: {
-            Label(copiedSummary ? L("install.copied") : L("checkin.other.copy"), systemImage: "doc.on.doc")
+            PixelLabel(copiedSummary ? L("install.copied") : L("checkin.other.copy"), icon: .copy)
         }
         .buttonStyle(.b2ndSecondary)
     }
@@ -147,7 +147,7 @@ struct CheckInView: View {
         Button {
             UIPasteboard.general.string = tone.name
         } label: {
-            Label(L("install.copyName"), systemImage: "doc.on.doc")
+            PixelLabel(L("install.copyName"), icon: .copy)
         }
     }
 

@@ -56,3 +56,24 @@ extension ButtonStyle where Self == SecondaryButtonStyle {
 extension ButtonStyle where Self == ExportButtonStyle {
     static var b2ndExport: ExportButtonStyle { ExportButtonStyle() }
 }
+
+/// Small pill button for rows of controls (nudge, previous / next section).
+struct CompactButtonStyle: ButtonStyle {
+    @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
+    @Environment(\.isEnabled) private var isEnabled
+
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .font(.footnote.weight(.bold))
+            .foregroundStyle(Color.primary)
+            .frame(maxWidth: .infinity, minHeight: 44)
+            .padding(.horizontal, 6)
+            .background(reduceTransparency ? AnyShapeStyle(Color(.tertiarySystemBackground)) : AnyShapeStyle(.thinMaterial), in: Capsule())
+            .overlay(Capsule().strokeBorder(Color.primary.opacity(0.15), lineWidth: 1))
+            .opacity(isEnabled ? (configuration.isPressed ? 0.7 : 1) : 0.45)
+    }
+}
+
+extension ButtonStyle where Self == CompactButtonStyle {
+    static var b2ndCompact: CompactButtonStyle { CompactButtonStyle() }
+}

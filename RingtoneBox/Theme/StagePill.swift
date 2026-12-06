@@ -7,6 +7,7 @@ struct StagePill: View {
     let active: Int
     /// Furthest stage reached in this session.
     let reached: Int
+    var onActiveTap: (() -> Void)?
     let onSelect: (Int) -> Void
 
     var body: some View {
@@ -38,6 +39,9 @@ struct StagePill: View {
                 .background(isActive ? Color.white : Color.clear, in: Capsule())
             if stage != active && stage <= max(active, reached) {
                 Button { onSelect(stage) } label: { label }.buttonStyle(.plain)
+            } else if isActive, let onActiveTap {
+                Button(action: onActiveTap) { label }.buttonStyle(.plain)
+                    .accessibilityAddTraits(.isSelected)
             } else {
                 label.accessibilityAddTraits(isActive ? .isSelected : [])
                     .accessibilityHidden(false)

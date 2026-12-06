@@ -1005,6 +1005,40 @@
         }
       }
     },
+    "offline.info.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "RingtoneBox 不需要網路就能運作：歌曲分析、剪輯和匯出全部在你的 iPhone 上完成，不會上傳任何音訊或個人資料。你的 iPhone 仍可正常上網，這個 App 只是不使用網路。"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "RingtoneBox works without the internet: analysing, trimming and exporting all happen on your iPhone, and no audio or personal data is uploaded. Your iPhone stays online as usual — this app just doesn't use the network."
+          }
+        }
+      }
+    },
+    "offline.info.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OFFLINE 是什麼意思？"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What does OFFLINE mean?"
+          }
+        }
+      }
+    },
     "stage.pill.1": {
       "extractionState": "manual",
       "localizations": {
@@ -1447,6 +1481,23 @@
         }
       }
     },
+    "stage2.candidate": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "推薦片段 %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suggestion %@"
+          }
+        }
+      }
+    },
     "stage2.make": {
       "extractionState": "manual",
       "localizations": {
@@ -1532,6 +1583,23 @@
         }
       }
     },
+    "stage2.nextSection": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "下一段"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Next"
+          }
+        }
+      }
+    },
     "stage2.pause": {
       "extractionState": "manual",
       "localizations": {
@@ -1562,6 +1630,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Play preview"
+          }
+        }
+      }
+    },
+    "stage2.prevSection": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "上一段"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Previous"
           }
         }
       }
@@ -1613,6 +1698,57 @@
           "stringUnit": {
             "state": "translated",
             "value": "Preview ignores the silent switch. The real ringtone follows your iPhone's volume and silent settings."
+          }
+        }
+      }
+    },
+    "stage2.undo": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "復原"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Undo"
+          }
+        }
+      }
+    },
+    "support.bar.sub": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "無追蹤 SDK • 全程本機處理"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No tracking SDK • Everything on-device"
+          }
+        }
+      }
+    },
+    "support.bar.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Made by %@ • 支持作者"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Made by %@ • Support the author"
           }
         }
       }

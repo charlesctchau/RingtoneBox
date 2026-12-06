@@ -44,7 +44,7 @@ struct NameCheckView: View {
                         Task { await makeTone() }
                     } label: {
                         HStack {
-                            Text(L("name.make"))
+                            PixelLabel(L("name.make"), icon: .bell)
                             if isExporting { ProgressView() }
                         }
                     }
